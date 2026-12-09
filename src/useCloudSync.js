@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabaseClient, supabaseConfigured } from './supabaseClient'
 import { wordIdentity, wordsForCloud } from './vocabularyStorage'
+import { saveSharedVocabulary } from './sharedVocabulary'
 
 function mergeWords(localWords, cloudWords) {
   const merged = [...localWords]
@@ -84,23 +85,31 @@ export default function useCloudSync({ words, progress, setWords, setProgress, o
       if (loadError) throw loadError
 
       const localData = latestData.current
-      const cloudWords = Array.isArray(cloudData?.words) ? cloudData.words : []
+      const legacyWords = Array.isArray(cloudData?.words) ? cloudData.words : []
+      const cloudWords = legacyWords.map((word) => ({
+          ...word,
+          _userEdited: true,
+          _cloudSynced: false,
+          _editedAt: word._editedAt || new Date().toISOString(),
+        }))
       const cloudProgress = cloudData?.progress && typeof cloudData.progress === 'object'
         ? cloudData.progress
         : {}
       const mergedWords = mergeWords(localData.words, cloudWords)
       const mergedProgress = mergeProgress(localData.progress, cloudProgress)
-      const personalWords = wordsForCloud(mergedWords)
-      const needsWrite = !cloudData
-        || !sameValue(personalWords, cloudWords)
-        || !sameValue(mergedProgress, cloudProgress)
+      const pendingWords = new Map(wordsForCloud(mergedWords).map((word) => [word.id, word]))
+      for (const word of cloudWords) {
+        if (!pendingWords.has(word.id)) pendingWords.set(word.id, word)
+      }
+      const dirtyWords = [...pendingWords.values()]
+      const needsProgressWrite = !cloudData || !sameValue(mergedProgress, cloudProgress)
 
-      if (needsWrite) {
+      if (needsProgressWrite) {
         const { error: saveError } = await supabaseClient
           .from('kotoba_user_data')
           .upsert({
             user_id: accountId,
-            words: personalWords,
+            words: legacyWords,
             progress: mergedProgress,
             updated_at: new Date().toISOString(),
           }, { onConflict: 'user_id' })
@@ -108,7 +117,26 @@ export default function useCloudSync({ words, progress, setWords, setProgress, o
         if (saveError) throw saveError
       }
 
-      if (!sameValue(mergedWords, localData.words)) setWords(mergedWords)
+      if (dirtyWords.length) await saveSharedVocabulary(dirtyWords, accountId)
+      const dirtyIds = new Set(dirtyWords.map((word) => word.id))
+      const syncedWords = mergedWords.map((word) => dirtyIds.has(word.id)
+        ? { ...word, _cloudSynced: true, _cloudUpdatedAt: word._editedAt || new Date().toISOString() }
+        : word)
+
+      if (cloudWords.length) {
+        const { error: saveError } = await supabaseClient
+          .from('kotoba_user_data')
+          .upsert({
+            user_id: accountId,
+            words: [],
+            progress: mergedProgress,
+            updated_at: new Date().toISOString(),
+          }, { onConflict: 'user_id' })
+
+        if (saveError) throw saveError
+      }
+
+      if (!sameValue(syncedWords, localData.words)) setWords(syncedWords)
       if (!sameValue(mergedProgress, localData.progress)) setProgress(mergedProgress)
       setLastSyncedAt(new Date().toISOString())
       setStatus('synced')
@@ -125,6 +153,34 @@ export default function useCloudSync({ words, progress, setWords, setProgress, o
       syncInFlight.current = null
     }
   }, [setProgress, setWords])
+
+  useEffect(() => {
+    if (!supabaseClient) return undefined
+    const channel = supabaseClient
+      .channel('kotoba-shared-vocabulary')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'kotoba_vocabulary' }, (payload) => {
+        if (!payload.new?.word) return
+        const sharedWord = {
+          ...payload.new.word,
+          _cloudSynced: true,
+          _cloudUpdatedAt: payload.new.updated_at,
+        }
+        setWords((current) => {
+          const index = current.findIndex((word) => word.id === sharedWord.id)
+          if (index < 0) return [...current, sharedWord]
+          if (current[index]._cloudSynced === false) return current
+          const next = [...current]
+          next[index] = sharedWord
+          return next
+        })
+      })
+      .subscribe((channelStatus) => {
+        if (channelStatus === 'CHANNEL_ERROR' || channelStatus === 'TIMED_OUT') {
+          console.error(`Kênh cập nhật kho từ Supabase: ${channelStatus}`)
+        }
+      })
+    return () => { supabaseClient.removeChannel(channel) }
+  }, [setWords])
 
   useEffect(() => {
     if (!supabaseClient) return undefined

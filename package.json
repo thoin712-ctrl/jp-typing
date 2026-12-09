@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seed:supabase:check": "node scripts/seed_supabase_vocabulary.mjs --dry-run",
+    "seed:supabase": "node scripts/seed_supabase_vocabulary.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

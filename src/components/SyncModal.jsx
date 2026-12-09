@@ -76,14 +76,14 @@ export default function SyncModal({ sync, onClose }) {
           {!sync.configured ? (
             <div className="sync-notice" role="status">
               <strong>Chưa cấu hình Supabase</strong>
-              <p>Để bật đồng bộ, cần tạo dự án Supabase, chạy SQL trong <code>database/supabase_sync.sql</code> và thêm <code>NEXT_PUBLIC_SUPABASE_URL</code> cùng <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> vào môi trường Vercel.</p>
+              <p>Để bật kho chung, cần tạo dự án Supabase, chạy SQL trong <code>database/supabase_sync.sql</code>, nhập dữ liệu bằng <code>npm run seed:supabase</code>, rồi thêm <code>NEXT_PUBLIC_SUPABASE_URL</code> cùng <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> vào Vercel.</p>
             </div>
           ) : sync.user ? (
             <>
               <div className="sync-account"><span>Tài khoản</span><strong>{sync.user.email}</strong></div>
               <div className={`sync-status sync-status-${sync.status}`} role="status">{statusLabel(sync.status)}</div>
               {sync.lastSyncedAt && <p className="sync-time">Lần đồng bộ gần nhất: {new Date(sync.lastSyncedAt).toLocaleString('vi-VN')}</p>}
-              <p className="sync-description">Tiến độ và các mục bạn thêm/sửa sẽ đồng bộ tự động. Dữ liệu chỉ được chia sẻ với tài khoản này.</p>
+              <p className="sync-description">Tiến độ được đồng bộ theo tài khoản. Mục bạn thêm hoặc sửa sẽ cập nhật vào kho từ chung và hiển thị với mọi người.</p>
               <div className="sync-actions">
                 <button className="primary-small" onClick={syncNow} disabled={busy || sync.status === 'syncing'}><RefreshCw size={15} /> Đồng bộ ngay</button>
                 <button className="secondary-button" onClick={signOut} disabled={busy}><LogOut size={15} /> Đăng xuất</button>
@@ -91,7 +91,7 @@ export default function SyncModal({ sync, onClose }) {
             </>
           ) : (
             <>
-              <p className="sync-description">Đăng nhập cùng một tài khoản trên các thiết bị để đồng bộ tiến độ học và dữ liệu bạn đã sửa.</p>
+              <p className="sync-description">Đăng nhập để sửa kho từ chung. Các thay đổi sẽ được chia sẻ với mọi người; tiến độ học được đồng bộ giữa các thiết bị của tài khoản này.</p>
               <form className="sync-form" onSubmit={submit}>
                 <label>Email<input type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>
                 <label>Mật khẩu<input type="password" autoComplete={mode === 'sign-in' ? 'current-password' : 'new-password'} minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} /></label>

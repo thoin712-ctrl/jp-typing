@@ -1,11 +1,8 @@
-import { seedWords } from './data/seed'
-
 const WORDS_KEY = 'kotoba-typing-words-v1'
 const PROGRESS_KEY = 'kotoba-typing-progress-v1'
 const SETTINGS_KEY = 'kotoba-typing-settings-v1'
 const REMOTE_CACHE_KEY = 'kotoba-typing-remote-v1'
-const BUILT_IN_WORD_IDS = new Set(seedWords.map((word) => word.id))
-const BUILT_IN_WORDS_BY_ID = new Map(seedWords.map((word) => [word.id, word]))
+const PLAYLISTS_KEY = 'kotoba-typing-playlists-v1'
 const IMPORTED_DATA_ID_PREFIXES = ['kanji-', 'grammar-', 'csv-vocab-n3-', 'phrase-user-', 'jmdict-common-']
 
 export function wordIdentity(word) {
@@ -45,24 +42,21 @@ export function loadWords() {
   const savedWords = Array.isArray(saved) ? saved : []
   const wordsById = new Map(savedWords.map((word) => [
     word.id,
-    word.id?.startsWith('remote-') && !word.meaning_language
-      ? { ...word, meaning_language: 'en', type: 'Chưa phân loại' }
-      : word,
+    {
+      ...word,
+      ...(word.id?.startsWith('remote-') && !word.meaning_language ? { meaning_language: 'en', type: 'Chưa phân loại' } : {}),
+      _userEdited: true,
+      _cloudSynced: false,
+    },
   ]))
-  for (const word of seedWords) {
-    const savedWord = wordsById.get(word.id)
-    wordsById.set(word.id, savedWord ? { ...word, ...savedWord } : word)
-  }
-  const loadedSeedWords = seedWords.map((word) => wordsById.get(word.id))
-  const seedIds = new Set(seedWords.map((word) => word.id))
-  const identities = new Set(loadedSeedWords.map(wordIdentity))
-  const additionalWords = [...wordsById.values()].filter((word) => {
+  const identities = new Set()
+  const savedWordsWithoutDuplicates = [...wordsById.values()].filter((word) => {
     const identity = wordIdentity(word)
-    if (seedIds.has(word.id) || identities.has(identity)) return false
+    if (identities.has(identity)) return false
     identities.add(identity)
     return true
   })
-  return [...loadedSeedWords, ...additionalWords]
+  return savedWordsWithoutDuplicates
 }
 
 export function saveWords(words) {
@@ -70,9 +64,8 @@ export function saveWords(words) {
 }
 
 function isLocallySavedWord(word) {
-  if (BUILT_IN_WORD_IDS.has(word.id)) {
-    return JSON.stringify(word) !== JSON.stringify(BUILT_IN_WORDS_BY_ID.get(word.id))
-  }
+  if (word._cloudSynced) return false
+  if (word._seed) return Boolean(word._userEdited)
   if (IMPORTED_DATA_ID_PREFIXES.some((prefix) => word.id?.startsWith(prefix))) {
     return Boolean(word._userEdited)
   }
@@ -81,6 +74,7 @@ function isLocallySavedWord(word) {
 
 export function wordsForCloud(words) {
   return words.filter((word) => {
+    if (word._cloudSynced) return false
     if (word.id?.startsWith('remote-')) return Boolean(word._userEdited)
     return isLocallySavedWord(word)
   })
@@ -108,6 +102,17 @@ export function saveSettings(settings) {
   write(SETTINGS_KEY, settings)
 }
 
+export function loadPlaylists() {
+  const saved = read(PLAYLISTS_KEY, [])
+  return Array.isArray(saved)
+    ? saved.filter((playlist) => playlist && typeof playlist.id === 'string' && Array.isArray(playlist.wordIds))
+    : []
+}
+
+export function savePlaylists(playlists) {
+  write(PLAYLISTS_KEY, playlists.slice(0, 20))
+}
+
 export function loadRemoteCache() {
   return read(REMOTE_CACHE_KEY, [])
 }
@@ -117,11 +122,12 @@ export function saveRemoteCache(words) {
 }
 
 export function exportBackup(words, progress) {
+  const exportedWords = words.map(({ _cloudSynced, _cloudUpdatedAt, _seed, ...word }) => word)
   return {
     app: 'Kotoba Typing',
     version: 1,
     exportedAt: new Date().toISOString(),
-    words,
+    words: exportedWords,
     progress,
   }
 }

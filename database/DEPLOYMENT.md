@@ -1,27 +1,45 @@
 # Vercel deployment and cross-device sync
 
 The app is a static Vite site. Vercel hosts the frontend; Supabase Auth and
-Postgres provide per-account sync for study progress and words added or edited
-by the user. Local browser storage remains enabled as a cache and offline
-fallback.
+Postgres provide the shared vocabulary database and per-account study progress.
+Local browser storage remains enabled as a cache and offline fallback.
 
 ## Configure Supabase
 
 1. Create a Supabase project and open its SQL Editor.
-2. Run [`supabase_sync.sql`](./supabase_sync.sql) to create the user-owned sync
-   table and row-level security policies.
+2. Run [`supabase_sync.sql`](./supabase_sync.sql). This creates the shared
+   `kotoba_vocabulary` table, the per-account progress table, row-level
+   security policies, and the Realtime publication entry.
 3. In Supabase Project Settings, copy the project URL and the publishable
    (or legacy anon) key. Never use a `service_role` key in this frontend.
-4. In Authentication settings, choose whether email confirmation is required.
+4. Import the app's complete vocabulary, Kanji, grammar, phrase, and JMdict
+   datasets from the project root. In PowerShell, set the URL and service-role
+   key only in the current shell, then run:
+
+   ```powershell
+   $env:SUPABASE_URL = "https://your-project.supabase.co"
+   $env:SUPABASE_SERVICE_ROLE_KEY = "your-service-role-key"
+   npm run seed:supabase
+   Remove-Item Env:\SUPABASE_URL
+   Remove-Item Env:\SUPABASE_SERVICE_ROLE_KEY
+   ```
+
+   The importer defaults to inserting new IDs without overwriting existing
+   edits. Add `-- --replace-existing` to intentionally replace existing rows
+   from the source snapshots. Never put the service-role key in `.env`,
+   Vercel, frontend code, or a committed file.
+5. In Supabase Project Settings, add the project URL and publishable key as
+   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in
+   Vercel.
+6. In Authentication settings, choose whether email confirmation is required.
    The app shows a confirmation message after sign-up when Supabase requires it.
-5. In Authentication URL Configuration, set the Site URL to the Vercel
+7. In Authentication URL Configuration, set the Site URL to the Vercel
    production URL and add that URL (plus `http://localhost:5173` for local
    development) to the allowed redirect URLs.
 
-## Deploy to Vercel
+## Vercel build configuration
 
-Import the project into Vercel from its Git repository, or deploy the workspace
-with the Vercel CLI. Use the project root as the root directory and configure:
+Use the project root as the root directory and configure:
 
 - Build command: `npm run build`
 - Output directory: `dist`
@@ -39,23 +57,26 @@ or the Vite-prefixed aliases `VITE_SUPABASE_URL`,
 exposes `NEXT_PUBLIC_*` to the browser because these Supabase public keys are
 intended for client-side use; never set a `service_role` key here.
 
-Redeploy after adding or changing environment variables. The Vite app is served
-from the site root; no SPA rewrite is needed because it does not use client
-routes.
+The Vite app is served from the site root; no SPA rewrite is needed because it
+does not use client routes.
 
 For local development, copy `.env.example` to `.env.local` and fill in the same
 two Supabase values. Do not commit `.env.local`.
 
 ## Behavior and privacy
 
-Users sign in with email and password. On first sign-in, existing local progress
-and custom/edited words are merged into that account. Later, changes sync
-automatically, with a manual sync action and a 30-second background refresh.
-Progress counters merge by taking the larger count per item; if two devices
-practice the same item concurrently, simultaneous increments may not both be
-counted. Edits to the same word use the most recent `_editedAt` timestamp.
+Anyone can read the shared vocabulary table. Signed-in users can add and edit
+shared records; changes are visible to other users through Supabase Realtime.
+There is no client-side delete permission. If the project has not been
+configured or the shared table cannot be reached, the app falls back to its
+bundled data.
 
-Row-level security restricts each account to its own record. Signing out clears
-that account's local progress and overrides from the browser after syncing, so
-they are not accidentally merged into another account. The static study
-datasets remain public as part of the site.
+Users sign in with email and password to edit the shared database and sync
+their own progress between devices. Existing per-account word overrides are
+migrated into the shared table on the user's next sign-in. Progress counters
+merge by taking the larger count per item; if two devices practice the same
+item concurrently, simultaneous increments may not both be counted. Signing
+out clears local progress and account state; shared vocabulary remains public.
+
+Git is connected to Vercel for automatic deployment. Push commits to the
+connected repository; do not run a manual Vercel deployment.

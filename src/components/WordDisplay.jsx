@@ -77,7 +77,7 @@ function updatedWordFromDraft(word, draft) {
   }
 }
 
-export default function WordDisplay({ word, progress, visibility, setVisibility, onSpeak, practiceMode, mistakes, revealAll, onUpdate }) {
+export default function WordDisplay({ word, progress, visibility, setVisibility, onSpeak, practiceMode, mistakes, revealAll, onUpdate, onRequestEditAccess }) {
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(() => draftFromWord(word))
   const [editError, setEditError] = useState('')
@@ -182,9 +182,11 @@ export default function WordDisplay({ word, progress, visibility, setVisibility,
 
       {mistakes > 0 && <div className="mistake-note">Từ này sẽ quay lại sau vài lượt <span>↻ {mistakes} lần sai</span></div>}
 
-      {onUpdate && (
+      {(onUpdate || onRequestEditAccess) && (
         <div className="word-edit-area">
-          {!editing ? (
+          {!onUpdate ? (
+            <button type="button" className="edit-word-button" onClick={onRequestEditAccess}><Pencil size={13} /> Đăng nhập để sửa kho chung</button>
+          ) : !editing ? (
             <button type="button" className="edit-word-button" onClick={() => setEditing(true)}><Pencil size={13} /> Sửa dữ liệu mục này</button>
           ) : (
             <form className="word-editor" onSubmit={saveEdit}>

@@ -34,6 +34,20 @@ The importer fetches and verifies the OpenJLPT CC BY-SA 4.0 data and translates 
 
 The JMdict snapshot is kept in a separate static JSON file and fetched only when the `Ngoài` filter is selected, so it does not inflate the initial JavaScript bundle. Its records use the `Ungraded` level and are stored separately in the SQLite `ungraded_vocabulary` table. The importer contains 421 records tagged as expressions (`exp`); in the app these are classified as `Cụm từ` and can be filtered separately from ordinary vocabulary. The JMdict-derived data are under CC BY-SA 4.0; see [JMDICT_NOTICE.md](./JMDICT_NOTICE.md) for attribution and license details.
 
+## Supabase shared vocabulary
+
+The Supabase importer combines the complete OpenJLPT snapshot,
+`public/data/study.full.json`, and `public/data/vocabulary.ungraded.json` into
+the public-read `kotoba_vocabulary` table. It retains source URLs and license
+fields on each record. Existing records are preserved by default so importing
+an updated source does not overwrite community edits; `--replace-existing`
+intentionally replaces records with the bundled source versions. Signed-in
+users can add or edit shared records, while anonymous users can only read.
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for SQL setup and the safe local import
+command. The Supabase service-role key is for the local import only and must
+never be exposed to the browser or committed.
+
 Refresh the bundled common-only snapshot and its SQLite table with:
 
 ```powershell
