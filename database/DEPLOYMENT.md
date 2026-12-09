@@ -30,8 +30,14 @@ with the Vercel CLI. Use the project root as the root directory and configure:
 Add these environment variables in Vercel Project Settings for Production
 (and Preview if desired):
 
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+
+For older Vercel projects, the app also accepts `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+or the Vite-prefixed aliases `VITE_SUPABASE_URL`,
+`VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_SUPABASE_ANON_KEY`. The Vite config
+exposes `NEXT_PUBLIC_*` to the browser because these Supabase public keys are
+intended for client-side use; never set a `service_role` key here.
 
 Redeploy after adding or changing environment variables. The Vite app is served
 from the site root; no SPA rewrite is needed because it does not use client

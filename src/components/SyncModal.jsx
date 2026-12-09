@@ -76,7 +76,7 @@ export default function SyncModal({ sync, onClose }) {
           {!sync.configured ? (
             <div className="sync-notice" role="status">
               <strong>Chưa cấu hình Supabase</strong>
-              <p>Để bật đồng bộ, cần tạo dự án Supabase, chạy SQL trong <code>database/supabase_sync.sql</code> và thêm hai biến <code>VITE_SUPABASE_URL</code>, <code>VITE_SUPABASE_ANON_KEY</code> vào môi trường Vercel.</p>
+              <p>Để bật đồng bộ, cần tạo dự án Supabase, chạy SQL trong <code>database/supabase_sync.sql</code> và thêm <code>NEXT_PUBLIC_SUPABASE_URL</code> cùng <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> vào môi trường Vercel.</p>
             </div>
           ) : sync.user ? (
             <>
