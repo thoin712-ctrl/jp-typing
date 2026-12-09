@@ -81,6 +81,7 @@ export default function WordDisplay({ word, progress, visibility, setVisibility,
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(() => draftFromWord(word))
   const [editError, setEditError] = useState('')
+  const [saving, setSaving] = useState(false)
   const promptVisibility = revealAll
     ? { kanji: true, hanviet: true, kana: true, romaji: true, meaning: true, english: true }
     : visibility
@@ -99,18 +100,21 @@ export default function WordDisplay({ word, progress, visibility, setVisibility,
     setEditError('')
   }, [word.id, word])
 
-  function saveEdit(event) {
+  async function saveEdit(event) {
     event.preventDefault()
     if (!draft.kanji.trim() || !draft.kana.trim() || !draft.meaning.trim()) {
       setEditError('Kanji/cụm từ, cách đọc và nghĩa không được để trống.')
       return
     }
+    setSaving(true)
     try {
-      onUpdate(updatedWordFromDraft(word, draft))
+      await onUpdate(updatedWordFromDraft(word, draft))
       setEditing(false)
       setEditError('')
     } catch (error) {
-      setEditError(error.message)
+      setEditError(error.message || 'Không thể lưu thay đổi lên Supabase.')
+    } finally {
+      setSaving(false)
     }
   }
 
@@ -191,30 +195,30 @@ export default function WordDisplay({ word, progress, visibility, setVisibility,
           ) : (
             <form className="word-editor" onSubmit={saveEdit}>
               <div className="word-editor-heading"><strong>Chỉnh sửa thuộc tính</strong><button type="button" className="icon-button" aria-label="Hủy sửa" onClick={() => { setEditing(false); setDraft(draftFromWord(word)); setEditError('') }}><X size={15} /></button></div>
-              <label>Kanji / cụm từ<input value={draft.kanji} onChange={(event) => setField('kanji', event.target.value)} /></label>
-              <label>Cách đọc<input value={draft.kana} onChange={(event) => setField('kana', event.target.value)} /></label>
-              <label>Các đáp án đọc khác<input value={draft.readings} onChange={(event) => setField('readings', event.target.value)} placeholder="cách nhau bằng dấu phẩy" /></label>
-              <label>Romaji<input value={draft.romaji} onChange={(event) => setField('romaji', event.target.value)} /></label>
-              <label>Nghĩa tiếng Việt<textarea rows={2} value={draft.meaning} onChange={(event) => setField('meaning', event.target.value)} /></label>
-              <label>Nghĩa gốc / English<textarea rows={2} value={draft.meaning_en} onChange={(event) => setField('meaning_en', event.target.value)} /></label>
-              <label>Ngôn ngữ nghĩa chính<select value={draft.meaning_language} onChange={(event) => setField('meaning_language', event.target.value)}><option value="vi">Tiếng Việt</option><option value="en">English</option></select></label>
-              <label>Hán Việt<input value={draft.hanviet} onChange={(event) => setField('hanviet', event.target.value)} /></label>
-              <label>Cấp độ<select value={draft.level} onChange={(event) => setField('level', event.target.value)}>{['N5', 'N4', 'N3', 'N2', 'N1', 'Ungraded', 'Custom'].map((level) => <option key={level}>{level}</option>)}</select></label>
-              <label>Loại mục<select value={draft.type} onChange={(event) => setField('type', event.target.value)}>{['Từ vựng', 'Cụm từ', 'Kanji', 'Ngữ pháp', 'Danh từ', 'Động từ', 'Tính từ', 'Phó từ', 'Từ láy', 'Trợ từ', 'Liên từ', 'Từ loại khác', 'Chưa phân loại'].map((type) => <option key={type}>{type}</option>)}</select></label>
-              <label>Nhóm dữ liệu<select value={draft.category} onChange={(event) => setField('category', event.target.value)}>{['vocabulary', 'phrase', 'kanji', 'grammar'].map((category) => <option key={category}>{category}</option>)}</select></label>
-              <label>Onyomi<input value={draft.onyomi} onChange={(event) => setField('onyomi', event.target.value)} /></label>
-              <label>Kunyomi<input value={draft.kunyomi} onChange={(event) => setField('kunyomi', event.target.value)} /></label>
-              <label>Số nét<input type="number" min="0" step="1" value={draft.strokes} onChange={(event) => setField('strokes', event.target.value)} /></label>
-              <label>Cấu trúc<textarea rows={2} value={draft.formation} onChange={(event) => setField('formation', event.target.value)} /></label>
-              <label>Ghi chú<textarea rows={2} value={draft.notes} onChange={(event) => setField('notes', event.target.value)} /></label>
-              <label>Chủ đề / tags<input value={draft.tags} onChange={(event) => setField('tags', event.target.value)} /></label>
-              <label>Từ liên quan<textarea rows={3} value={draft.related_words} onChange={(event) => setField('related_words', event.target.value)} placeholder="mỗi dòng: từ | cách đọc | nghĩa" /></label>
-              <label>Ví dụ<textarea rows={4} value={draft.examples} onChange={(event) => setField('examples', event.target.value)} placeholder="mỗi dòng: câu tiếng Nhật | nghĩa tiếng Việt/Anh" /></label>
-              <label>Mã từ loại<input value={draft.pos_codes} onChange={(event) => setField('pos_codes', event.target.value)} /></label>
-              <label>Nguồn dữ liệu<input value={draft.source_url} onChange={(event) => setField('source_url', event.target.value)} /></label>
-              <label>Giấy phép<input value={draft.source_license} onChange={(event) => setField('source_license', event.target.value)} /></label>
+              <label>Kanji / cụm từ<input disabled={saving} value={draft.kanji} onChange={(event) => setField('kanji', event.target.value)} /></label>
+              <label>Cách đọc<input disabled={saving} value={draft.kana} onChange={(event) => setField('kana', event.target.value)} /></label>
+              <label>Các đáp án đọc khác<input disabled={saving} value={draft.readings} onChange={(event) => setField('readings', event.target.value)} placeholder="cách nhau bằng dấu phẩy" /></label>
+              <label>Romaji<input disabled={saving} value={draft.romaji} onChange={(event) => setField('romaji', event.target.value)} /></label>
+              <label>Nghĩa tiếng Việt<textarea disabled={saving} rows={2} value={draft.meaning} onChange={(event) => setField('meaning', event.target.value)} /></label>
+              <label>Nghĩa gốc / English<textarea disabled={saving} rows={2} value={draft.meaning_en} onChange={(event) => setField('meaning_en', event.target.value)} /></label>
+              <label>Ngôn ngữ nghĩa chính<select disabled={saving} value={draft.meaning_language} onChange={(event) => setField('meaning_language', event.target.value)}><option value="vi">Tiếng Việt</option><option value="en">English</option></select></label>
+              <label>Hán Việt<input disabled={saving} value={draft.hanviet} onChange={(event) => setField('hanviet', event.target.value)} /></label>
+              <label>Cấp độ<select disabled={saving} value={draft.level} onChange={(event) => setField('level', event.target.value)}>{['N5', 'N4', 'N3', 'N2', 'N1', 'Ungraded', 'Custom'].map((level) => <option key={level}>{level}</option>)}</select></label>
+              <label>Loại mục<select disabled={saving} value={draft.type} onChange={(event) => setField('type', event.target.value)}>{['Từ vựng', 'Cụm từ', 'Kanji', 'Ngữ pháp', 'Danh từ', 'Động từ', 'Tính từ', 'Phó từ', 'Từ láy', 'Trợ từ', 'Liên từ', 'Từ loại khác', 'Chưa phân loại'].map((type) => <option key={type}>{type}</option>)}</select></label>
+              <label>Nhóm dữ liệu<select disabled={saving} value={draft.category} onChange={(event) => setField('category', event.target.value)}>{['vocabulary', 'phrase', 'kanji', 'grammar'].map((category) => <option key={category}>{category}</option>)}</select></label>
+              <label>Onyomi<input disabled={saving} value={draft.onyomi} onChange={(event) => setField('onyomi', event.target.value)} /></label>
+              <label>Kunyomi<input disabled={saving} value={draft.kunyomi} onChange={(event) => setField('kunyomi', event.target.value)} /></label>
+              <label>Số nét<input disabled={saving} type="number" min="0" step="1" value={draft.strokes} onChange={(event) => setField('strokes', event.target.value)} /></label>
+              <label>Cấu trúc<textarea disabled={saving} rows={2} value={draft.formation} onChange={(event) => setField('formation', event.target.value)} /></label>
+              <label>Ghi chú<textarea disabled={saving} rows={2} value={draft.notes} onChange={(event) => setField('notes', event.target.value)} /></label>
+              <label>Chủ đề / tags<input disabled={saving} value={draft.tags} onChange={(event) => setField('tags', event.target.value)} /></label>
+              <label>Từ liên quan<textarea disabled={saving} rows={3} value={draft.related_words} onChange={(event) => setField('related_words', event.target.value)} placeholder="mỗi dòng: từ | cách đọc | nghĩa" /></label>
+              <label>Ví dụ<textarea disabled={saving} rows={4} value={draft.examples} onChange={(event) => setField('examples', event.target.value)} placeholder="mỗi dòng: câu tiếng Nhật | nghĩa tiếng Việt/Anh" /></label>
+              <label>Mã từ loại<input disabled={saving} value={draft.pos_codes} onChange={(event) => setField('pos_codes', event.target.value)} /></label>
+              <label>Nguồn dữ liệu<input disabled={saving} value={draft.source_url} onChange={(event) => setField('source_url', event.target.value)} /></label>
+              <label>Giấy phép<input disabled={saving} value={draft.source_license} onChange={(event) => setField('source_license', event.target.value)} /></label>
               {editError && <div className="inline-error" role="alert">{editError}</div>}
-              <div className="word-editor-actions"><button type="button" className="secondary-button" onClick={() => { setEditing(false); setDraft(draftFromWord(word)); setEditError('') }}>Hủy</button><button type="submit" className="primary-small"><Check size={14} /> Lưu chỉnh sửa</button></div>
+              <div className="word-editor-actions"><button type="button" className="secondary-button" disabled={saving} onClick={() => { setEditing(false); setDraft(draftFromWord(word)); setEditError('') }}>Hủy</button><button type="submit" className="primary-small" disabled={saving}><Check size={14} /> {saving ? 'Đang lưu…' : 'Lưu lên Supabase'}</button></div>
             </form>
           )}
         </div>

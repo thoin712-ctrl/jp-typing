@@ -257,8 +257,6 @@ kbd { color: var(--muted); font-size: 9px; }
 .paste-area::placeholder, .word-form input::placeholder { color: var(--faint); }
 .import-actions { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
 .format-hint { margin-left: auto; color: var(--faint); font-size: 9px; }
-.remote-note { margin-left: 10px; color: var(--lime); font-size: 9px; }
-.error-note { color: #e99387; }
 .db-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-top: 16px; }
 .db-footer > div { display: flex; flex-direction: column; gap: 4px; }
 .db-footer strong { font-size: 10px; font-weight: 500; }
@@ -428,7 +426,7 @@ body { font-size: 15px; line-height: 1.55; }
 .word-form input, .word-form select, .paste-area { font-size: 13px; }
 .primary-small, .secondary-button { font-size: 13px; }
 .db-help { font-size: 13px; }
-.format-hint, .remote-note, .db-footer span { font-size: 11px; }
+.format-hint, .db-footer span { font-size: 11px; }
 .db-footer strong { font-size: 13px; }
 .stat-card > span:not(.stat-book-icon) { font-size: 10px; }
 .stat-card small, .missed-word span, .history-word span, .empty-missed { font-size: 11px; }

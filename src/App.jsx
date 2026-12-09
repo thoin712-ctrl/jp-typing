@@ -8,11 +8,10 @@ import StatsModal from './components/StatsModal.jsx'
 import SyncModal from './components/SyncModal.jsx'
 import PracticeControls from './components/PracticeControls.jsx'
 import AlphabetTab from './components/AlphabetTab.jsx'
-import { clearUserData, loadPlaylists, loadProgress, loadRemoteCache, loadSettings, loadWords, savePlaylists, saveProgress, saveSettings, saveWords, wordIdentity } from './vocabularyStorage'
-import { loadSeedWords, posToType } from './data/seed.js'
+import { clearUserData, loadPlaylists, loadProgress, loadSettings, savePlaylists, saveProgress, saveSettings } from './vocabularyStorage'
 import { primaryReading } from './romajiConverter'
 import useCloudSync from './useCloudSync'
-import { fetchSharedVocabulary } from './sharedVocabulary'
+import { fetchSharedVocabulary, saveSharedVocabulary } from './sharedVocabulary'
 import { supabaseConfigured } from './supabaseClient'
 
 const defaultSettings = {
@@ -66,23 +65,8 @@ function shuffled(words) {
   return result
 }
 
-function mergeSharedWords(localWords, cloudWords) {
-  const merged = new Map(cloudWords.map((word) => [word.id, word]))
-  for (const localWord of localWords) {
-    const sharedWord = merged.get(localWord.id)
-    if (!sharedWord) {
-      merged.set(localWord.id, localWord)
-      continue
-    }
-    const localTime = Date.parse(localWord._editedAt || '') || 0
-    const sharedTime = Date.parse(sharedWord._editedAt || sharedWord._cloudUpdatedAt || '') || 0
-    if (localWord._userEdited && localTime > sharedTime) merged.set(localWord.id, localWord)
-  }
-  return [...merged.values()]
-}
-
 export default function App() {
-  const [words, setWords] = useState(loadWords)
+  const [words, setWords] = useState([])
   const [progress, setProgress] = useState(loadProgress)
   const [settings, setSettings] = useState(getInitialSettings)
   const [current, setCurrent] = useState(null)
@@ -90,8 +74,6 @@ export default function App() {
   const [feedback, setFeedback] = useState('')
   const [modal, setModal] = useState('')
   const [toast, setToast] = useState('')
-  const [remoteStatus, setRemoteStatus] = useState('idle')
-  const [ungradedStatus, setUngradedStatus] = useState('idle')
   const [reviewWordIds, setReviewWordIds] = useState(null)
   const [reviewMode, setReviewMode] = useState('')
   const [practiceRun, setPracticeRun] = useState(null)
@@ -99,12 +81,11 @@ export default function App() {
   const [latestPlaylistId, setLatestPlaylistId] = useState('')
   const [autoplay, setAutoplay] = useState({ status: 'stopped', order: [], index: 0, repeat: true, awaitingAdvance: false })
   const [activeTab, setActiveTab] = useState('practice')
-  const [sharedVocabularyStatus, setSharedVocabularyStatus] = useState(supabaseConfigured ? 'loading' : 'local')
+  const [sharedVocabularyStatus, setSharedVocabularyStatus] = useState(supabaseConfigured ? 'loading' : 'unconfigured')
   const [session, setSession] = useState({ startedAt: Date.now(), seconds: 0, correct: 0, characters: 0 })
   const [focusSignal, setFocusSignal] = useState(0)
   const initialized = useRef(false)
   const repeatQueue = useRef([])
-  const ungradedLoad = useRef(null)
   const autoplayRef = useRef(autoplay)
   const autoplayTimer = useRef(null)
   const wordsByIdMap = useMemo(() => new Map(words.map((word) => [word.id, word])), [words])
@@ -162,7 +143,6 @@ export default function App() {
     if (latest && latest !== current) setCurrent(latest)
   }, [wordsByIdMap, current])
 
-  useEffect(() => { saveWords(words) }, [words])
   useEffect(() => { saveProgress(progress) }, [progress])
   useEffect(() => { saveSettings(settings) }, [settings])
   useEffect(() => { document.documentElement.dataset.theme = settings.theme }, [settings.theme])
@@ -182,31 +162,18 @@ export default function App() {
     if (!supabaseConfigured) return undefined
     let active = true
     fetchSharedVocabulary().then((sharedWords) => {
-      if (!sharedWords.length) throw new Error('Bảng kotoba_vocabulary đang trống. Hãy nạp dữ liệu kho học tập trước.')
       if (!active) return
-      setWords((localWords) => mergeSharedWords(localWords, sharedWords))
+      setWords(sharedWords)
       setSharedVocabularyStatus('loaded')
     }).catch((error) => {
       console.error('Không thể tải kho học tập từ Supabase.', error)
       if (!active) return
-      setSharedVocabularyStatus('fallback')
-      showToast('Không tải được kho Supabase; đang dùng dữ liệu dự phòng trên ứng dụng.')
+      setWords([])
+      setSharedVocabularyStatus('error')
+      showToast('Không tải được kho từ Supabase. Kiểm tra cấu hình và kết nối rồi thử lại.')
     })
     return () => { active = false }
   }, [showToast])
-
-  useEffect(() => {
-    if (sharedVocabularyStatus === 'loading' || sharedVocabularyStatus === 'loaded') return undefined
-    let active = true
-    loadSeedWords().then((seedWords) => {
-      if (!active) return
-      setWords((localWords) => mergeSharedWords(localWords, seedWords))
-    }).catch((error) => {
-      console.error('Không thể tải bộ từ vựng dự phòng.', error)
-      if (active) showToast('Không tải được dữ liệu từ vựng dự phòng.')
-    })
-    return () => { active = false }
-  }, [sharedVocabularyStatus, showToast])
 
   useEffect(() => () => {
     if (autoplayTimer.current) window.clearTimeout(autoplayTimer.current)
@@ -433,11 +400,29 @@ export default function App() {
     nextWord(previousId)
   }
 
-  function updateCurrentWord(updatedWord) {
-    const editedWord = { ...updatedWord, _userEdited: true, _cloudSynced: false, _editedAt: new Date().toISOString() }
-    setWords((existing) => existing.map((word) => word.id === editedWord.id ? editedWord : word))
-    setCurrent(editedWord)
-    showToast(cloudSync.user ? 'Đã lưu chỉnh sửa vào kho chung; đang đồng bộ.' : 'Đã lưu chỉnh sửa trên thiết bị này.')
+  async function persistWords(wordsToSave) {
+    if (!supabaseConfigured || !cloudSync.user) throw new Error('Hãy đăng nhập để lưu từ vựng lên Supabase.')
+    const editedAt = new Date().toISOString()
+    const savedWords = wordsToSave.map((word) => ({
+      ...word,
+      _userEdited: true,
+      _cloudSynced: true,
+      _editedAt: editedAt,
+      _cloudUpdatedAt: editedAt,
+    }))
+    await saveSharedVocabulary(savedWords, cloudSync.user.id)
+    setWords((existing) => {
+      const byId = new Map(existing.map((word) => [word.id, word]))
+      for (const word of savedWords) byId.set(word.id, word)
+      return [...byId.values()]
+    })
+    return savedWords
+  }
+
+  async function updateCurrentWord(updatedWord) {
+    const [savedWord] = await persistWords([updatedWord])
+    setCurrent(savedWord)
+    showToast('Đã lưu chỉnh sửa trực tiếp lên Supabase.')
   }
 
   function revealHint() {
@@ -476,158 +461,6 @@ export default function App() {
     setFeedback('')
     setFocusSignal((value) => value + 1)
   }
-
-  async function loadUngraded() {
-    if (ungradedStatus === 'loaded' || ungradedLoad.current) return ungradedLoad.current
-    setUngradedStatus('loading')
-    const request = (async () => {
-      try {
-        const response = await fetch(`${import.meta.env.BASE_URL}data/vocabulary.ungraded.json`)
-        if (!response.ok) throw new Error(`Từ điển JMdict trả về HTTP ${response.status}`)
-        const data = await response.json()
-        if (!Array.isArray(data.words) || !data.words.length) {
-          throw new Error('Tệp JMdict không có danh sách từ hợp lệ.')
-        }
-        const ungradedWords = data.words.map((word) => word.pos_codes?.includes('exp')
-          ? { ...word, category: 'phrase', type: 'Cụm từ' }
-          : word)
-        setWords((existing) => {
-          const byId = new Map(existing.map((word) => [word.id, word]))
-          const identityOf = (word) => word.category === 'phrase' || word.type === 'Cụm từ'
-            ? `phrase\u0000${word.kanji || word.kana}\u0000${word.kana}\u0000${word.level}`
-            : `${word.kanji || word.kana}\u0000${word.kana}`
-          const identities = new Set(existing.map(identityOf))
-          for (const word of ungradedWords) {
-            const identity = identityOf(word)
-            if (byId.has(word.id) || identities.has(identity)) continue
-            byId.set(word.id, word)
-            identities.add(identity)
-          }
-          return [...byId.values()]
-        })
-        setUngradedStatus('loaded')
-        const phraseCount = ungradedWords.filter((word) => word.category === 'phrase').length
-        showToast(`Đã nạp ${data.words.length.toLocaleString('vi-VN')} mục ngoài cấp độ, gồm ${phraseCount.toLocaleString('vi-VN')} cụm từ.`)
-      } catch (error) {
-        console.error('Không thể tải dữ liệu JMdict ngoài cấp độ.', error)
-        setUngradedStatus('error')
-        ungradedLoad.current = null
-        showToast('Không tải được từ vựng ngoài cấp độ. Hãy thử lại.')
-      }
-    })()
-    ungradedLoad.current = request
-    return request
-  }
-
-  async function loadRemote() {
-    setRemoteStatus('loading')
-    try {
-      const levelsToFetch = ['N5', 'N4', 'N3', 'N2', 'N1']
-      const responses = await Promise.all(levelsToFetch.map(async (level) => {
-        const response = await fetch(`https://raw.githubusercontent.com/evanclan/OpenJLPT/main/data/json/vocab/${level.toLowerCase()}.json`)
-        if (!response.ok) throw new Error(`Nguồn dữ liệu trả về HTTP ${response.status}`)
-        return response.json()
-      }))
-      const importedAt = new Date().toISOString()
-      const currentWordsById = new Map(words.map((word) => [word.id, word]))
-      const remote = responses.flatMap((entries) => entries.map((entry) => {
-        const posCodes = entry.pos || []
-        const existing = currentWordsById.get(entry.id)
-        const englishMeaning = entry.meanings.join('; ')
-        return {
-          id: entry.id,
-          kanji: entry.word,
-          kana: entry.reading,
-          romaji: entry.romaji,
-          meaning: existing?.meaning || englishMeaning,
-          meaning_en: englishMeaning,
-          meaning_vi: existing?.meaning_vi || (existing?.meaning_language === 'vi' ? existing.meaning : ''),
-          meaning_language: existing?.meaning_language || (existing?.meaning ? 'vi' : 'en'),
-          hanviet: existing?.hanviet || '',
-          level: entry.level,
-          type: posToType(posCodes),
-          pos_codes: posCodes,
-          examples: entry.examples || [],
-          jmdict_id: entry.jmdict_id,
-          source_url: `https://github.com/evanclan/OpenJLPT/blob/main/data/json/vocab/${entry.level.toLowerCase()}.json`,
-          source_license: 'CC-BY-SA-4.0',
-          _userEdited: true,
-          _cloudSynced: false,
-          _editedAt: importedAt,
-        }
-      }))
-      const currentIds = new Set(words.map((word) => word.id))
-      const addedCount = remote.filter((word) => !currentIds.has(word.id)).length
-      setWords((existing) => {
-        const byId = new Map(existing.map((word) => [word.id, word]))
-        for (const word of remote) {
-          const currentWord = byId.get(word.id)
-          byId.set(word.id, currentWord?._userEdited ? currentWord : { ...currentWord, ...word })
-        }
-        return [...byId.values()]
-      })
-      showToast(`Đã đồng bộ ${remote.length.toLocaleString('vi-VN')} từ OpenJLPT${addedCount ? `, thêm ${addedCount.toLocaleString('vi-VN')} từ mới` : ''}.`)
-      setRemoteStatus('done')
-    } catch (error) {
-      console.error('Không thể tải dữ liệu OpenJLPT mới nhất.', error)
-      setRemoteStatus('error')
-      if (loadRemoteCache().length) showToast('Đang dùng dữ liệu JLPT đã lưu trên thiết bị.')
-    }
-  }
-
-  useEffect(() => {
-    const cached = loadRemoteCache()
-    if (cached.length) {
-      setWords((existing) => {
-        const ids = new Set(existing.map((word) => word.id))
-        return [...existing, ...cached.filter((word) => !ids.has(word.id))]
-      })
-    }
-  }, [])
-  useEffect(() => {
-    if (sharedVocabularyStatus === 'loading' || sharedVocabularyStatus === 'loaded') return undefined
-    let active = true
-    async function loadStudyItems() {
-      try {
-        const response = await fetch(`${import.meta.env.BASE_URL}data/study.full.json`)
-        if (!response.ok) throw new Error(`Bộ Kanji/ngữ pháp trả về HTTP ${response.status}`)
-        const data = await response.json()
-        if (!Array.isArray(data.items) || !data.items.length) {
-          throw new Error('Tệp dữ liệu Kanji/ngữ pháp không có danh sách mục hợp lệ.')
-        }
-        const studyWords = data.items.map((item) => ({
-          ...item,
-          meaning_en: item.meaning_en || '',
-        }))
-        if (!active) return
-        setWords((existing) => {
-          const byId = new Map(existing.map((word) => [word.id, word]))
-          const identities = new Set(existing.map(wordIdentity))
-          for (const word of studyWords) {
-            if (byId.has(word.id)) {
-              const currentWord = byId.get(word.id)
-              byId.set(word.id, currentWord?._userEdited ? currentWord : { ...currentWord, ...word })
-              continue
-            }
-            const identity = wordIdentity(word)
-            if (identities.has(identity)) continue
-            byId.set(word.id, word)
-            identities.add(identity)
-          }
-          return [...byId.values()]
-        })
-      } catch (error) {
-        console.error('Không thể tải dữ liệu Kanji và ngữ pháp.', error)
-        if (!active) return
-        showToast('Không tải được dữ liệu Kanji và ngữ pháp. Hãy thử tải lại trang.')
-      }
-    }
-    loadStudyItems()
-    return () => { active = false }
-  }, [showToast, sharedVocabularyStatus])
-  useEffect(() => {
-    if (sharedVocabularyStatus !== 'loading' && sharedVocabularyStatus !== 'loaded' && settings.levels.includes('Ungraded')) loadUngraded()
-  }, [settings.levels, sharedVocabularyStatus])
 
   const wpm = session.seconds ? Math.round(session.characters / 5 / (session.seconds / 60)) : 0
   const seenCount = Object.values(progress).filter((entry) => entry.seen > 0).length
@@ -710,7 +543,7 @@ export default function App() {
                   practiceMode={settings.mode}
                   mistakes={progress[current.id]?.wrong || 0}
                   revealAll={autoplay.status !== 'stopped' || feedback === 'correct' || feedback === 'review'}
-                  onUpdate={!supabaseConfigured || cloudSync.user ? updateCurrentWord : null}
+                  onUpdate={supabaseConfigured && cloudSync.user ? updateCurrentWord : null}
                   onRequestEditAccess={supabaseConfigured && !cloudSync.user ? () => setModal('sync') : null}
                 />
                 {autoplay.status === 'stopped'
@@ -723,17 +556,28 @@ export default function App() {
                 <button className="aside-stats-link" onClick={() => setModal('stats')}>Lịch sử học tập <ArrowUpRight size={14} /></button>
               </aside>
             </div>
-          ) : ungradedStatus === 'loading' && settings.levels.includes('Ungraded') ? (
-            <div className="empty-state"><div className="empty-icon"><Database size={24} /></div><h2>Đang tải từ vựng ngoài cấp độ</h2><p>Đang nạp bộ JMdict common-only để luyện tập.</p></div>
+          ) : sharedVocabularyStatus === 'loading' ? (
+            <div className="empty-state"><div className="empty-icon"><Database size={24} /></div><h2>Đang tải kho Supabase</h2><p>Đang nạp từ vựng trực tiếp từ cơ sở dữ liệu.</p></div>
           ) : (
-            <div className="empty-state"><div className="empty-icon"><Settings2 size={24} /></div><h2>{ungradedStatus === 'error' && settings.levels.includes('Ungraded') ? 'Không tải được bộ từ ngoài cấp độ' : 'Không tìm thấy từ phù hợp'}</h2><p>{ungradedStatus === 'error' && settings.levels.includes('Ungraded') ? 'Kiểm tra tệp dữ liệu hoặc thử tải lại.' : 'Thử chọn thêm cấp độ hoặc loại từ khác.'}</p>{ungradedStatus === 'error' && settings.levels.includes('Ungraded') ? <button className="primary-small" onClick={loadUngraded}><RotateCcw size={15} /> Thử tải lại</button> : <button className="primary-small" onClick={() => setSettings({ ...settings, levels: defaultSettings.levels, type: 'Tất cả' })}><RotateCcw size={15} /> Đặt lại bộ lọc</button>}</div>
+            <div className="empty-state"><div className="empty-icon"><Settings2 size={24} /></div><h2>{sharedVocabularyStatus === 'unconfigured' ? 'Chưa cấu hình Supabase' : sharedVocabularyStatus === 'error' ? 'Không tải được kho từ' : 'Không tìm thấy từ phù hợp'}</h2><p>{sharedVocabularyStatus === 'unconfigured' ? 'Hãy cấu hình kết nối Supabase để đọc kho từ vựng.' : sharedVocabularyStatus === 'error' ? 'Kiểm tra kết nối và quyền đọc bảng kotoba_vocabulary trong Supabase.' : 'Thử chọn thêm cấp độ hoặc loại từ khác.'}</p>{sharedVocabularyStatus === 'unconfigured' || sharedVocabularyStatus === 'error' ? <button className="primary-small" onClick={() => setModal(sharedVocabularyStatus === 'error' ? 'database' : 'sync')}><RotateCcw size={15} /> {sharedVocabularyStatus === 'error' ? 'Thử lại trong kho học tập' : 'Cấu hình kết nối'}</button> : <button className="primary-small" onClick={() => setSettings({ ...settings, levels: defaultSettings.levels, type: 'Tất cả' })}><RotateCcw size={15} /> Đặt lại bộ lọc</button>}</div>
           )}
         </>
       ) : <AlphabetTab />}
 
       <footer className="app-footer"><span>MADE FOR THE LOVE OF WORDS <span className="footer-heart">✳</span></span><a className="data-attribution" href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" target="_blank" rel="noreferrer" title="OpenJLPT, JMdict/EDRDG, Unicode Unihan, OpenCC và hanviet-pinyin-wordlist">DATA: OPENJLPT · JMdict/EDRDG · UNIHAN · OPENCC</a><span><Keyboard size={13} /> GÕ ĐỂ NHỚ · NHỚ ĐỂ DÙNG</span><button onClick={() => setModal('database')}>KHO HỌC TẬP <ArrowDown size={12} /></button></footer>
 
-      {modal === 'database' && <DatabaseModal words={words} setWords={setWords} progress={progress} setProgress={setProgress} canEdit={!supabaseConfigured || Boolean(cloudSync.user)} isShared={supabaseConfigured} onRequestEditAccess={() => setModal('sync')} onClose={() => setModal('')} onToast={showToast} remoteStatus={remoteStatus} onLoadRemote={loadRemote} />}
+      {modal === 'database' && <DatabaseModal words={words} progress={progress} canEdit={supabaseConfigured && Boolean(cloudSync.user)} isShared={supabaseConfigured} onRequestEditAccess={() => setModal('sync')} onClose={() => setModal('')} onToast={showToast} onAddWords={persistWords} onRetryLoad={() => {
+        setSharedVocabularyStatus('loading')
+        fetchSharedVocabulary().then((sharedWords) => {
+          setWords(sharedWords)
+          setSharedVocabularyStatus('loaded')
+        }).catch((error) => {
+          console.error('Không thể tải kho học tập từ Supabase.', error)
+          setWords([])
+          setSharedVocabularyStatus('error')
+          showToast('Không tải được kho từ Supabase.')
+        })
+      }} />}
       {modal === 'stats' && <StatsModal words={words} progress={progress} session={{ ...session, wpm }} onClose={() => setModal('')} onPracticeMissed={(ids) => startReview(ids, 'missed')} onPracticeLearned={(ids) => startReview(ids, 'learned')} />}
       {modal === 'sync' && <SyncModal sync={cloudSync} onClose={() => setModal('')} />}
       {toast && <div className="toast" role="status">{toast}</div>}

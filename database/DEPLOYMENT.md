@@ -2,7 +2,8 @@
 
 The app is a static Vite site. Vercel hosts the frontend; Supabase Auth and
 Postgres provide the shared vocabulary database and per-account study progress.
-Local browser storage remains enabled as a cache and offline fallback.
+Vocabulary is read and edited directly in Supabase; preferences, playlists, and
+study progress use local browser storage.
 
 ## Configure Supabase
 
@@ -17,8 +18,8 @@ Local browser storage remains enabled as a cache and offline fallback.
    key only in the current shell, then run:
 
    ```powershell
-   $env:SUPABASE_URL = "https://your-project.supabase.co"
-   $env:SUPABASE_SERVICE_ROLE_KEY = "your-service-role-key"
+   $env:SUPABASE_URL = "https://<project-ref>.supabase.co"
+   $env:SUPABASE_SERVICE_ROLE_KEY = "<your-service-role-key>"
    npm run seed:supabase
    Remove-Item Env:\SUPABASE_URL
    Remove-Item Env:\SUPABASE_SERVICE_ROLE_KEY
@@ -66,10 +67,9 @@ two Supabase values. Do not commit `.env.local`.
 ## Behavior and privacy
 
 Anyone can read the shared vocabulary table. Signed-in users can add and edit
-shared records; changes are visible to other users through Supabase Realtime.
-There is no client-side delete permission. If the project has not been
-configured or the shared table cannot be reached, the app falls back to its
-bundled data.
+shared records directly; changes are visible to other users through Supabase
+Realtime. There is no client-side delete permission. The app does not load
+bundled vocabulary if Supabase is missing or unreachable.
 
 Users sign in with email and password to edit the shared database and sync
 their own progress between devices. Existing per-account word overrides are

@@ -76,7 +76,7 @@ export default function SyncModal({ sync, onClose }) {
           {!sync.configured ? (
             <div className="sync-notice" role="status">
               <strong>Chưa cấu hình Supabase</strong>
-              <p>Để bật kho chung, cần tạo dự án Supabase, chạy SQL trong <code>database/supabase_sync.sql</code>, nhập dữ liệu bằng <code>npm run seed:supabase</code>, rồi thêm <code>NEXT_PUBLIC_SUPABASE_URL</code> cùng <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> vào Vercel.</p>
+              <p>Để dùng kho từ vựng trực tiếp, hãy cấu hình dự án Supabase, chạy SQL trong <code>database/supabase_sync.sql</code>, rồi thêm <code>NEXT_PUBLIC_SUPABASE_URL</code> cùng <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> vào Vercel. Nếu bảng từ vựng chưa có dữ liệu, có thể nạp dữ liệu ban đầu bằng <code>npm run seed:supabase</code>.</p>
             </div>
           ) : sync.user ? (
             <>

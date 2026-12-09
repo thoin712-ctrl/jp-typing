@@ -1,7 +1,6 @@
 const WORDS_KEY = 'kotoba-typing-words-v1'
 const PROGRESS_KEY = 'kotoba-typing-progress-v1'
 const SETTINGS_KEY = 'kotoba-typing-settings-v1'
-const REMOTE_CACHE_KEY = 'kotoba-typing-remote-v1'
 const PLAYLISTS_KEY = 'kotoba-typing-playlists-v1'
 const IMPORTED_DATA_ID_PREFIXES = ['kanji-', 'grammar-', 'csv-vocab-n3-', 'phrase-user-', 'jmdict-common-']
 
@@ -35,32 +34,6 @@ function write(key, value) {
     console.error(`Không thể lưu dữ liệu ${key} vào localStorage.`, error)
     throw new Error('Bộ nhớ trình duyệt đã đầy hoặc không khả dụng. Hãy xuất dữ liệu để sao lưu.')
   }
-}
-
-export function loadWords() {
-  const saved = read(WORDS_KEY, null)
-  const savedWords = Array.isArray(saved) ? saved : []
-  const wordsById = new Map(savedWords.map((word) => [
-    word.id,
-    {
-      ...word,
-      ...(word.id?.startsWith('remote-') && !word.meaning_language ? { meaning_language: 'en', type: 'Chưa phân loại' } : {}),
-      _userEdited: true,
-      _cloudSynced: false,
-    },
-  ]))
-  const identities = new Set()
-  const savedWordsWithoutDuplicates = [...wordsById.values()].filter((word) => {
-    const identity = wordIdentity(word)
-    if (identities.has(identity)) return false
-    identities.add(identity)
-    return true
-  })
-  return savedWordsWithoutDuplicates
-}
-
-export function saveWords(words) {
-  write(WORDS_KEY, words.filter(isLocallySavedWord))
 }
 
 function isLocallySavedWord(word) {
@@ -113,27 +86,3 @@ export function savePlaylists(playlists) {
   write(PLAYLISTS_KEY, playlists.slice(0, 20))
 }
 
-export function loadRemoteCache() {
-  return read(REMOTE_CACHE_KEY, [])
-}
-
-export function saveRemoteCache(words) {
-  write(REMOTE_CACHE_KEY, words)
-}
-
-export function exportBackup(words, progress) {
-  const exportedWords = words.map(({ _cloudSynced, _cloudUpdatedAt, _seed, ...word }) => word)
-  return {
-    app: 'Kotoba Typing',
-    version: 1,
-    exportedAt: new Date().toISOString(),
-    words: exportedWords,
-    progress,
-  }
-}
-
-export function importBackup(data) {
-  const words = Array.isArray(data) ? data : data?.words
-  if (!Array.isArray(words)) throw new Error('Tệp JSON cần chứa mảng words hoặc một mảng từ vựng.')
-  return words
-}

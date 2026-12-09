@@ -2,6 +2,7 @@ node_modules/
 dist/
 .vercel/
 __pycache__/
+.codegraph/
 *.py[cod]
 database/kotoba.sqlite
 .env
