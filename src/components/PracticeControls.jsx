@@ -16,6 +16,7 @@ export default function PracticeControls({
   onStopAutoplay,
   onToggleRepeat,
   onReplayPlaylist,
+  onReplayPracticePlaylist,
 }) {
   const [count, setCount] = useState('20')
   const [selectedPlaylistId, setSelectedPlaylistId] = useState('')
@@ -82,6 +83,9 @@ export default function PracticeControls({
             </select>
             <button className="practice-control-button" disabled={!selectedPlaylist} onClick={() => selectedPlaylist && onReplayPlaylist(selectedPlaylist)}>
               Phát lại
+            </button>
+            <button className="practice-control-button" disabled={!selectedPlaylist} onClick={() => selectedPlaylist && onReplayPracticePlaylist(selectedPlaylist)}>
+              Luyện lại
             </button>
           </div>
         )}

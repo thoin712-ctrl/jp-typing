@@ -40,7 +40,18 @@ button, input, textarea, select { font: inherit; }
 button { color: inherit; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 .mono, kbd, .prompt-label, .eyebrow, .filter-label, .visibility-title, .typing-feedback, .app-footer, .topbar-center, .session-counter { font-family: "DM Mono", monospace; }
-.app-shell { max-width: 1440px; min-height: 100vh; margin: 0 auto; padding: 0 64px; display: flex; flex-direction: column; }
+.app-shell { max-width: 1600px; min-height: 100vh; margin: 0 auto; padding: 24px 48px; display: flex; align-items: stretch; gap: 30px; }
+.app-sidebar { flex: 0 0 205px; display: flex; flex-direction: column; gap: 18px; padding: 14px 20px 14px 0; border-right: 1px solid var(--line); }
+.sidebar-heading { display: flex; align-items: center; justify-content: space-between; }
+.sidebar-actions { display: flex; flex-direction: column; align-items: stretch; gap: 9px; margin-top: 5px; }
+.sidebar-actions .session-counter { align-items: flex-start; gap: 3px; margin-bottom: 5px; padding: 0; }
+.sidebar-actions .session-counter .mono { font-size: 18px; }
+.sidebar-actions .session-counter > span:last-child { font-size: 8px; }
+.sidebar-action { display: flex; align-items: center; gap: 10px; min-height: 39px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); background: var(--surface); font-size: 11px; text-align: left; cursor: pointer; }
+.sidebar-action:hover, .sidebar-action.account-connected { color: var(--lime); border-color: var(--line-strong); }
+.sidebar-action .account-status { margin-left: auto; }
+.sidebar-close, .mobile-sidebar-toggle, .sidebar-backdrop { display: none; }
+.app-main { flex: 1; min-width: 0; min-height: calc(100vh - 48px); display: flex; flex-direction: column; }
 
 .topbar { height: 74px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-size: 19px; font-weight: 700; letter-spacing: -.8px; }
@@ -91,7 +102,7 @@ select option { background: var(--surface); color: var(--text); }
 .meta-right span { color: var(--text); font-family: "DM Mono", monospace; }
 .review-exit { border: 1px solid var(--line-strong); border-radius: 5px; padding: 4px 8px; color: var(--muted); background: var(--surface); font-size: 10px; cursor: pointer; }
 .review-exit:hover { color: var(--lime); border-color: var(--lime); }
-.practice-layout { flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 42px 0 35px; display: grid; grid-template-columns: minmax(0, 690px) 236px; align-content: center; align-items: center; justify-content: center; gap: clamp(40px, 8vw, 112px); }
+.practice-layout { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 42px 0 35px; display: grid; grid-template-columns: minmax(0, 1fr) 236px; align-content: center; align-items: center; justify-content: center; gap: clamp(40px, 8vw, 112px); }
 .practice-main { min-width: 0; }
 .practice-overline { display: flex; gap: 12px; align-items: center; justify-content: center; color: var(--faint); font-family: "DM Mono", monospace; font-size: 8px; letter-spacing: .13em; margin-bottom: 14px; }
 .overline-line { height: 1px; width: 26px; background: var(--line-strong); }
@@ -306,17 +317,23 @@ kbd { color: var(--muted); font-size: 9px; }
 @keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 @keyframes modal-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
 
-@media (min-width: 1450px) { .app-shell { padding-inline: 86px; } }
-@media (max-width: 1050px) {
-  .app-shell { padding-inline: 35px; }
-  .practice-layout { grid-template-columns: minmax(0, 640px) 210px; gap: 38px; }
+@media (min-width: 1450px) { .app-shell { padding-inline: 56px; gap: 36px; } }
+@media (max-width: 1350px) {
+  .app-shell { padding-inline: 24px; gap: 20px; }
+  .app-sidebar { flex-basis: 185px; padding-right: 15px; }
+  .practice-layout { grid-template-columns: minmax(0, 850px); gap: 28px; }
   .settings-bar { gap: 12px; }
 }
-@media (max-width: 780px) {
-  .app-shell { padding-inline: 22px; }
-  .topbar { height: 65px; }
-  .topbar-center { display: none; }
-  .account-button { margin-left: auto; }
+@media (max-width: 900px) {
+  .app-shell { position: relative; display: block; padding: 12px 22px; }
+  .app-main { min-height: calc(100vh - 24px); }
+  .app-sidebar { position: fixed; z-index: 41; inset: 0 auto 0 0; width: min(290px, 86vw); padding: 24px 20px; border-right: 1px solid var(--line-strong); background: var(--surface); box-shadow: 12px 0 36px #0005; transform: translateX(-105%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; }
+  .app-sidebar.is-open { transform: translateX(0); visibility: visible; transition: transform .2s ease; }
+  .sidebar-close { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 6px; color: var(--muted); background: transparent; cursor: pointer; }
+  .sidebar-close:hover { color: var(--lime); background: var(--surface-3); }
+  .sidebar-backdrop { position: fixed; z-index: 40; inset: 0; display: block; border: 0; background: #0008; }
+  .mobile-sidebar-toggle { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin: 2px 0 7px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); background: var(--surface); font-size: 12px; cursor: pointer; }
+  .mobile-sidebar-toggle span { color: var(--text); font-weight: 600; }
   .settings-bar { flex-wrap: wrap; padding: 12px 0; gap: 10px; }
   .settings-spacer { display: none; }
   .filter-group { flex: 1 1 100%; justify-content: space-between; }
@@ -332,11 +349,6 @@ kbd { color: var(--muted); font-size: 9px; }
 }
 @media (max-width: 540px) {
   .app-shell { padding-inline: 15px; }
-  .topbar-actions { gap: 9px; }
-  .account-button { gap: 0; padding: 0 7px; }
-  .account-button span { display: none; }
-  .account-status { margin-left: 1px; }
-  .session-counter { margin-right: 1px; }
   .settings-bar { gap: 8px; }
   .filter-group { gap: 7px; }
   .level-option { padding-inline: 7px; }

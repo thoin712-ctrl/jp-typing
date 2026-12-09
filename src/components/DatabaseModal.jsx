@@ -35,7 +35,7 @@ function parseText(text) {
   })
 }
 
-export default function DatabaseModal({ words, progress, canEdit, isShared, onRequestEditAccess, onClose, onToast, onAddWords, onRetryLoad }) {
+export default function DatabaseModal({ words, progress, selectedLevels, canEdit, isShared, onRequestEditAccess, onClose, onToast, onAddWords, onRetryLoad }) {
   const [form, setForm] = useState(blankWord)
   const [paste, setPaste] = useState('')
   const [error, setError] = useState('')
@@ -107,7 +107,7 @@ export default function DatabaseModal({ words, progress, canEdit, isShared, onRe
   return (
     <div className="modal-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <section className="modal-panel database-modal" role="dialog" aria-modal="true" aria-labelledby="database-title">
-        <header className="modal-header"><div><div className="eyebrow">{isShared ? 'KHO HỌC TẬP SUPABASE' : 'CHƯA KẾT NỐI SUPABASE'}</div><h2 id="database-title">Kho học tập <span>{words.length.toLocaleString('vi-VN')} mục</span></h2></div><button className="icon-button" onClick={onClose} aria-label="Đóng"><X size={19} /></button></header>
+        <header className="modal-header"><div><div className="eyebrow">{isShared ? 'KHO HỌC TẬP SUPABASE' : 'CHƯA KẾT NỐI SUPABASE'}</div><h2 id="database-title">Kho học tập <span>{words.length.toLocaleString('vi-VN')} mục đã tải</span></h2></div><button className="icon-button" onClick={onClose} aria-label="Đóng"><X size={19} /></button></header>
         <div className="database-scroll">
           {!isShared && <div className="sync-notice database-edit-notice"><strong>Chưa cấu hình kết nối Supabase</strong><p>Kho từ vựng được đọc và lưu trực tiếp trong Supabase.</p><button className="primary-small" onClick={onRequestEditAccess}>Cấu hình Supabase</button></div>}
           {isShared && !canEdit && <div className="sync-notice database-edit-notice"><strong>Kho chung chỉ sửa được khi đăng nhập</strong><p>Mọi thay đổi sẽ được lưu và chia sẻ trực tiếp qua Supabase.</p><button className="primary-small" onClick={onRequestEditAccess}>Đăng nhập để sửa</button></div>}
@@ -134,7 +134,9 @@ export default function DatabaseModal({ words, progress, canEdit, isShared, onRe
             </div>
           </section>
           {!words.length && isShared && <section className="db-section">
-            <p className="db-help">Kho Supabase đang trống hoặc chưa tải được.</p><button className="secondary-button" onClick={onRetryLoad}>Tải lại từ Supabase</button>
+            {selectedLevels.length
+              ? <><p className="db-help">Chưa có mục nào trong cấp độ đã chọn hoặc chưa tải được.</p><button className="secondary-button" onClick={onRetryLoad}>Tải lại cấp độ đã chọn</button></>
+              : <p className="db-help">Chưa chọn cấp độ; kho từ sẽ chỉ được đọc sau khi bạn chọn cấp độ ở thanh lọc.</p>}
           </section>}
           <section className="db-footer"><div><strong>Sao lưu tiến trình</strong><span>Xuất từ vựng, Kanji, ngữ pháp và lịch sử học thành một tệp JSON.</span></div><button className="secondary-button" onClick={exportFile}><Download size={15} /> Xuất bản sao</button></section>
           {error && <div className="inline-error" role="alert">{error}</div>}

@@ -4,12 +4,22 @@ const PAGE_SIZE = 1000
 const PAGE_CONCURRENCY = 4
 const WRITE_BATCH_SIZE = 200
 
-export async function fetchSharedVocabulary() {
+function sharedWordFromRow(row) {
+  return {
+    ...row.word,
+    _cloudSynced: true,
+    _cloudUpdatedAt: row.updated_at,
+  }
+}
+
+export async function fetchSharedVocabulary(levels) {
   if (!supabaseClient) throw new Error('Chưa cấu hình kết nối Supabase.')
+  if (!levels.length) return []
 
   const { count, error: countError } = await supabaseClient
     .from('kotoba_vocabulary')
     .select('id', { count: 'exact', head: true })
+    .in('word->>level', levels)
   if (countError) throw countError
   if (count === null) throw new Error('Không xác định được số mục trong kho Supabase.')
 
@@ -23,15 +33,35 @@ export async function fetchSharedVocabulary() {
       const { data, error } = await supabaseClient
         .from('kotoba_vocabulary')
         .select('word, updated_at')
+        .in('word->>level', levels)
         .order('id')
         .range(from, from + PAGE_SIZE - 1)
 
       if (error) throw error
-      return data.map((row) => ({
-        ...row.word,
-        _cloudSynced: true,
-        _cloudUpdatedAt: row.updated_at,
-      }))
+      return data.map(sharedWordFromRow)
+    }))
+    words.push(...pages.flat())
+  }
+  return words
+}
+
+export async function fetchSharedVocabularyByIds(ids) {
+  if (!supabaseClient) throw new Error('Chưa cấu hình kết nối Supabase.')
+
+  const words = []
+  for (let offset = 0; offset < ids.length; offset += WRITE_BATCH_SIZE * PAGE_CONCURRENCY) {
+    const batches = Array.from(
+      { length: Math.min(PAGE_CONCURRENCY, Math.ceil((ids.length - offset) / WRITE_BATCH_SIZE)) },
+      (_, index) => ids.slice(offset + index * WRITE_BATCH_SIZE, offset + (index + 1) * WRITE_BATCH_SIZE),
+    )
+    const pages = await Promise.all(batches.map(async (batch) => {
+      const { data, error } = await supabaseClient
+        .from('kotoba_vocabulary')
+        .select('word, updated_at')
+        .in('id', batch)
+
+      if (error) throw error
+      return data.map(sharedWordFromRow)
     }))
     words.push(...pages.flat())
   }

@@ -70,6 +70,9 @@ Anyone can read the shared vocabulary table. Signed-in users can add and edit
 shared records directly; changes are visible to other users through Supabase
 Realtime. There is no client-side delete permission. The app does not load
 bundled vocabulary if Supabase is missing or unreachable.
+No level is selected on startup, so vocabulary is not queried until a level is
+chosen. The app then loads only selected levels; saved practice lists load their
+words by ID only when replayed.
 
 Users sign in with email and password to edit the shared database and sync
 their own progress between devices. Existing per-account word overrides are

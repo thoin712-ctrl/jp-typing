@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Clock3, Cloud, Command, Database, Keyboard, RotateCcw, Settings2, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Clock3, Cloud, Command, Database, Keyboard, Menu, RotateCcw, Settings2, Sparkles, X } from 'lucide-react'
 import WordDisplay from './components/WordDisplay.jsx'
 import TypingEngine from './components/TypingEngine.jsx'
 import SettingsBar from './components/SettingsBar.jsx'
@@ -11,12 +11,13 @@ import AlphabetTab from './components/AlphabetTab.jsx'
 import { clearUserData, loadPlaylists, loadProgress, loadSettings, savePlaylists, saveProgress, saveSettings } from './vocabularyStorage'
 import { primaryReading } from './romajiConverter'
 import useCloudSync from './useCloudSync'
-import { fetchSharedVocabulary, saveSharedVocabulary } from './sharedVocabulary'
+import { fetchSharedVocabulary, fetchSharedVocabularyByIds, saveSharedVocabulary } from './sharedVocabulary'
 import { supabaseConfigured } from './supabaseClient'
 
+const vocabularyLevels = ['N5', 'N4', 'N3', 'N2', 'N1', 'Ungraded', 'Custom']
 const defaultSettings = {
-  version: 3,
-  levels: ['N5', 'N4', 'N3', 'N2', 'N1', 'Ungraded', 'Custom'],
+  version: 4,
+  levels: [],
   type: 'Tất cả',
   mode: 'reading',
   theme: 'dark',
@@ -28,10 +29,7 @@ function getInitialSettings() {
   const saved = loadSettings()
   const settings = { ...defaultSettings, ...saved, visibility: { ...defaultSettings.visibility, ...(saved?.visibility || {}) } }
   if (!saved?.version) settings.visibility.kana = true
-  if ((saved?.version || 0) < defaultSettings.version) {
-    const levels = Array.isArray(saved?.levels) ? saved.levels : defaultSettings.levels
-    settings.levels = [...new Set([...levels, 'Ungraded'])]
-  }
+  settings.levels = []
   settings.version = defaultSettings.version
   return settings
 }
@@ -65,6 +63,12 @@ function shuffled(words) {
   return result
 }
 
+function mergeVocabulary(currentWords, incomingWords) {
+  const byId = new Map(currentWords.map((word) => [word.id, word]))
+  for (const word of incomingWords) byId.set(word.id, word)
+  return [...byId.values()]
+}
+
 export default function App() {
   const [words, setWords] = useState([])
   const [progress, setProgress] = useState(loadProgress)
@@ -81,11 +85,15 @@ export default function App() {
   const [latestPlaylistId, setLatestPlaylistId] = useState('')
   const [autoplay, setAutoplay] = useState({ status: 'stopped', order: [], index: 0, repeat: true, awaitingAdvance: false })
   const [activeTab, setActiveTab] = useState('practice')
-  const [sharedVocabularyStatus, setSharedVocabularyStatus] = useState(supabaseConfigured ? 'loading' : 'unconfigured')
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [sharedVocabularyStatus, setSharedVocabularyStatus] = useState(supabaseConfigured ? (settings.levels.length ? 'loading' : 'idle') : 'unconfigured')
   const [session, setSession] = useState({ startedAt: Date.now(), seconds: 0, correct: 0, characters: 0 })
   const [focusSignal, setFocusSignal] = useState(0)
   const initialized = useRef(false)
   const repeatQueue = useRef([])
+  const loadedVocabularyLevels = useRef(new Set())
+  const pendingVocabularyLevels = useRef(new Map())
+  const activeVocabularySelection = useRef('')
   const autoplayRef = useRef(autoplay)
   const autoplayTimer = useRef(null)
   const wordsByIdMap = useMemo(() => new Map(words.map((word) => [word.id, word])), [words])
@@ -158,22 +166,56 @@ export default function App() {
 
   const showToast = useCallback((message) => setToast(message), [])
 
-  useEffect(() => {
-    if (!supabaseConfigured) return undefined
-    let active = true
-    fetchSharedVocabulary().then((sharedWords) => {
-      if (!active) return
-      setWords(sharedWords)
+  const loadVocabularyLevels = useCallback(async (levels) => {
+    if (!supabaseConfigured) {
+      activeVocabularySelection.current = ''
+      setSharedVocabularyStatus('unconfigured')
+      return
+    }
+    const requestedLevels = [...new Set(levels)]
+    if (!requestedLevels.length) {
+      activeVocabularySelection.current = ''
+      setSharedVocabularyStatus('idle')
+      return
+    }
+    const selectionKey = [...requestedLevels].sort().join(',')
+    activeVocabularySelection.current = selectionKey
+    const missingLevels = requestedLevels.filter((level) => !loadedVocabularyLevels.current.has(level))
+    if (!missingLevels.length) {
       setSharedVocabularyStatus('loaded')
-    }).catch((error) => {
+      return
+    }
+
+    setSharedVocabularyStatus('loading')
+    const newLevels = missingLevels.filter((level) => !pendingVocabularyLevels.current.has(level))
+    if (newLevels.length) {
+      let request
+      request = fetchSharedVocabulary(newLevels).then((sharedWords) => {
+        setWords((currentWords) => mergeVocabulary(currentWords, sharedWords))
+        newLevels.forEach((level) => loadedVocabularyLevels.current.add(level))
+      }).finally(() => {
+        newLevels.forEach((level) => {
+          if (pendingVocabularyLevels.current.get(level) === request) pendingVocabularyLevels.current.delete(level)
+        })
+      })
+      newLevels.forEach((level) => pendingVocabularyLevels.current.set(level, request))
+    }
+    const pendingRequests = [...new Set(missingLevels.map((level) => pendingVocabularyLevels.current.get(level)).filter(Boolean))]
+    try {
+      await Promise.all(pendingRequests)
+      if (activeVocabularySelection.current === selectionKey) setSharedVocabularyStatus('loaded')
+    } catch (error) {
       console.error('Không thể tải kho học tập từ Supabase.', error)
-      if (!active) return
-      setWords([])
-      setSharedVocabularyStatus('error')
-      showToast('Không tải được kho từ Supabase. Kiểm tra cấu hình và kết nối rồi thử lại.')
-    })
-    return () => { active = false }
+      if (activeVocabularySelection.current === selectionKey) {
+        setSharedVocabularyStatus('error')
+        showToast('Không tải được kho từ Supabase. Kiểm tra cấu hình và kết nối rồi thử lại.')
+      }
+    }
   }, [showToast])
+
+  useEffect(() => {
+    loadVocabularyLevels(settings.levels)
+  }, [loadVocabularyLevels, settings.levels])
 
   useEffect(() => () => {
     if (autoplayTimer.current) window.clearTimeout(autoplayTimer.current)
@@ -221,8 +263,8 @@ export default function App() {
     setFeedback('')
   }
 
-  function speakAutoplayWord(wordId) {
-    const word = wordsById.current.get(wordId)
+  function speakAutoplayWord(wordId, additionalWords = []) {
+    const word = wordsById.current.get(wordId) || additionalWords.find((entry) => entry.id === wordId)
     if (!word) {
       stopAutoplay()
       showToast('Không tìm thấy mục trong thứ tự phát đã lưu.')
@@ -261,10 +303,10 @@ export default function App() {
       nextIndex = 0
     }
     updateAutoplay({ ...currentPlayback, index: nextIndex, awaitingAdvance: false })
-    speakAutoplayWord(currentPlayback.order[nextIndex])
+    speakAutoplayWord(currentPlayback.order[nextIndex], currentPlayback.additionalWords)
   }
 
-  function startAutoplay(order, playlistId = '') {
+  function startAutoplay(order, playlistId = '', additionalWords = []) {
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
       showToast('Trình duyệt này không hỗ trợ phát âm tự động.')
       return
@@ -285,10 +327,11 @@ export default function App() {
       order,
       index: 0,
       playlistId,
+      additionalWords,
       awaitingAdvance: false,
     })
     setFocusSignal((value) => value + 1)
-    speakAutoplayWord(order[0])
+    speakAutoplayWord(order[0], additionalWords)
   }
 
   function startRandomAutoplay() {
@@ -297,29 +340,77 @@ export default function App() {
       showToast('Không có mục nào trong bộ lọc hiện tại.')
       return
     }
+    const playlistId = savePlaylist(order)
+    startAutoplay(order, playlistId)
+  }
+
+  function savePlaylist(wordIds) {
     const playlist = {
       id: globalThis.crypto?.randomUUID?.() || `playlist-${Date.now()}-${Math.random().toString(36).slice(2)}`,
       createdAt: new Date().toISOString(),
-      wordIds: order,
+      wordIds,
     }
     const nextPlaylists = [playlist, ...savedPlaylists].slice(0, 20)
     try {
       savePlaylists(nextPlaylists)
     } catch (error) {
-      showToast(`Không lưu được thứ tự phát: ${error.message}`)
+      showToast(`Không lưu được lượt luyện: ${error.message}`)
+      return ''
     }
     setSavedPlaylists(nextPlaylists)
     setLatestPlaylistId(playlist.id)
-    startAutoplay(order, playlist.id)
+    return playlist.id
   }
 
-  function replayPlaylist(playlist) {
+  async function loadPlaylistWords(playlist) {
     const missingIds = playlist.wordIds.filter((id) => !wordsById.current.has(id))
-    if (missingIds.length) {
-      showToast(`Không thể phát lại: thiếu ${missingIds.length} mục trong kho hiện tại.`)
+    if (!missingIds.length) return []
+    try {
+      const loadedWords = await fetchSharedVocabularyByIds(missingIds)
+      const loadedIds = new Set(loadedWords.map((word) => word.id))
+      const stillMissing = missingIds.filter((id) => !loadedIds.has(id))
+      if (stillMissing.length) throw new Error(`Không tìm thấy ${stillMissing.length} mục đã lưu trong Supabase.`)
+      const mergedWords = mergeVocabulary([...wordsById.current.values()], loadedWords)
+      wordsById.current = new Map(mergedWords.map((word) => [word.id, word]))
+      setWords((currentWords) => mergeVocabulary(currentWords, loadedWords))
+      return loadedWords
+    } catch (error) {
+      console.error('Không thể tải các mục của lượt đã lưu.', error)
+      showToast(`Không thể tải lượt đã lưu: ${error.message}`)
+      return null
+    }
+  }
+
+  async function replayPlaylist(playlist) {
+    const loadedWords = await loadPlaylistWords(playlist)
+    if (loadedWords) startAutoplay(playlist.wordIds, playlist.id, loadedWords)
+  }
+
+  function startPracticeWords(wordIds, additionalWords = []) {
+    if (!wordIds.length) {
+      showToast('Lượt đã lưu không có mục nào để luyện.')
       return
     }
-    startAutoplay(playlist.wordIds, playlist.id)
+    const availableWords = new Map([...wordsById.current, ...additionalWords.map((word) => [word.id, word])])
+    const selected = wordIds.map((id) => availableWords.get(id))
+    if (selected.some((word) => !word)) {
+      showToast(`Không thể luyện lại: thiếu ${selected.filter((word) => !word).length} mục trong kho hiện tại.`)
+      return
+    }
+    stopAutoplay()
+    repeatQueue.current = []
+    setReviewWordIds(null)
+    setReviewMode('')
+    setPracticeRun({ wordIds, index: 0, status: 'active' })
+    setCurrent(selected[0])
+    setInput('')
+    setFeedback('')
+    setFocusSignal((value) => value + 1)
+  }
+
+  async function replayPracticePlaylist(playlist) {
+    const loadedWords = await loadPlaylistWords(playlist)
+    if (loadedWords) startPracticeWords(playlist.wordIds, loadedWords)
   }
 
   function pauseAutoplay() {
@@ -346,17 +437,10 @@ export default function App() {
       showToast(`Số lượng cần từ 1 đến ${eligibleWords.length}.`)
       return
     }
-    stopAutoplay()
-    repeatQueue.current = []
-    setReviewWordIds(null)
-    setReviewMode('')
     const selected = shuffled(eligibleWords).slice(0, count)
     const wordIds = selected.map((word) => word.id)
-    setPracticeRun({ wordIds, index: 0, status: 'active' })
-    setCurrent(selected[0])
-    setInput('')
-    setFeedback('')
-    setFocusSignal((value) => value + 1)
+    savePlaylist(wordIds)
+    startPracticeWords(wordIds)
   }
 
   const handleCorrect = useCallback(() => {
@@ -467,16 +551,22 @@ export default function App() {
 
   return (
     <main className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="#" aria-label="Kotoba trang chủ"><span className="brand-mark">言</span><span>kotoba<span className="brand-period">.</span></span></a>
-        <div className="topbar-center"><span className="live-dot" /> TẬP TRUNG <span className="topbar-divider">/</span> TIẾNG NHẬT</div>
-        <div className="topbar-actions">
-          <div className="session-counter"><span className="mono">{String(Math.floor(session.seconds / 60)).padStart(2, '0')}:{String(session.seconds % 60).padStart(2, '0')}</span><span>PHIÊN HỌC</span></div>
-          <button className={`account-button ${cloudSync.user ? 'account-connected' : ''}`} onClick={() => setModal('sync')} title={cloudSync.user ? `Đồng bộ: ${cloudSync.user.email}` : 'Đăng nhập để đồng bộ giữa thiết bị'}><Cloud size={16} /><span>{cloudSync.user ? 'Đã kết nối' : 'Đồng bộ'}</span><i className={`account-status account-status-${cloudSync.status}`} /></button>
-          <button className="top-icon" onClick={() => setModal('stats')} title="Lịch sử học tập" aria-label="Lịch sử học tập"><Clock3 size={17} /></button>
-          <button className="top-icon" onClick={() => setModal('database')} title="Kho học tập" aria-label="Kho học tập"><Database size={17} /></button>
+      <aside className={`app-sidebar ${sidebarOpen ? 'is-open' : ''}`} aria-label="Thông tin và chức năng">
+        <div className="sidebar-heading">
+          <a className="brand" href="#" aria-label="Kotoba trang chủ"><span className="brand-mark">言</span><span>kotoba<span className="brand-period">.</span></span></a>
+          <button className="sidebar-close" onClick={() => setSidebarOpen(false)} aria-label="Đóng thanh bên"><X size={19} /></button>
         </div>
-      </header>
+        <div className="topbar-center"><span className="live-dot" /> TẬP TRUNG <span className="topbar-divider">/</span> TIẾNG NHẬT</div>
+        <div className="sidebar-actions">
+          <div className="session-counter"><span className="mono">{String(Math.floor(session.seconds / 60)).padStart(2, '0')}:{String(session.seconds % 60).padStart(2, '0')}</span><span>PHIÊN HỌC</span></div>
+          <button className={`sidebar-action ${cloudSync.user ? 'account-connected' : ''}`} onClick={() => { setModal('sync'); setSidebarOpen(false) }} title={cloudSync.user ? `Đồng bộ: ${cloudSync.user.email}` : 'Đăng nhập để đồng bộ giữa thiết bị'}><Cloud size={17} /><span>{cloudSync.user ? 'Đã kết nối' : 'Đồng bộ thiết bị'}</span><i className={`account-status account-status-${cloudSync.status}`} /></button>
+          <button className="sidebar-action" onClick={() => { setModal('stats'); setSidebarOpen(false) }}><Clock3 size={17} /><span>Lịch sử học tập</span></button>
+          <button className="sidebar-action" onClick={() => { setModal('database'); setSidebarOpen(false) }}><Database size={17} /><span>Kho học tập</span></button>
+        </div>
+      </aside>
+      {sidebarOpen && <button className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} aria-label="Đóng thanh bên" />}
+      <div className="app-main">
+        <button className="mobile-sidebar-toggle" onClick={() => setSidebarOpen(true)} aria-label="Mở thanh bên" aria-expanded={sidebarOpen}><Menu size={19} /><span>Kotoba</span></button>
 
       <nav className="app-tabs" aria-label="Khu vực học tập">
         <button className={activeTab === 'practice' ? 'active' : ''} onClick={() => setActiveTab('practice')}>Luyện từ vựng</button>
@@ -513,6 +603,7 @@ export default function App() {
             onStopAutoplay={stopAutoplay}
             onToggleRepeat={() => updateAutoplay((currentPlayback) => ({ ...currentPlayback, repeat: !currentPlayback.repeat }))}
             onReplayPlaylist={replayPlaylist}
+            onReplayPracticePlaylist={replayPracticePlaylist}
           />
 
           <div className={`session-meta ${reviewMode ? 'is-reviewing' : ''}`}>
@@ -559,28 +650,24 @@ export default function App() {
           ) : sharedVocabularyStatus === 'loading' ? (
             <div className="empty-state"><div className="empty-icon"><Database size={24} /></div><h2>Đang tải kho Supabase</h2><p>Đang nạp từ vựng trực tiếp từ cơ sở dữ liệu.</p></div>
           ) : (
-            <div className="empty-state"><div className="empty-icon"><Settings2 size={24} /></div><h2>{sharedVocabularyStatus === 'unconfigured' ? 'Chưa cấu hình Supabase' : sharedVocabularyStatus === 'error' ? 'Không tải được kho từ' : 'Không tìm thấy từ phù hợp'}</h2><p>{sharedVocabularyStatus === 'unconfigured' ? 'Hãy cấu hình kết nối Supabase để đọc kho từ vựng.' : sharedVocabularyStatus === 'error' ? 'Kiểm tra kết nối và quyền đọc bảng kotoba_vocabulary trong Supabase.' : 'Thử chọn thêm cấp độ hoặc loại từ khác.'}</p>{sharedVocabularyStatus === 'unconfigured' || sharedVocabularyStatus === 'error' ? <button className="primary-small" onClick={() => setModal(sharedVocabularyStatus === 'error' ? 'database' : 'sync')}><RotateCcw size={15} /> {sharedVocabularyStatus === 'error' ? 'Thử lại trong kho học tập' : 'Cấu hình kết nối'}</button> : <button className="primary-small" onClick={() => setSettings({ ...settings, levels: defaultSettings.levels, type: 'Tất cả' })}><RotateCcw size={15} /> Đặt lại bộ lọc</button>}</div>
+            <div className="empty-state"><div className="empty-icon"><Settings2 size={24} /></div><h2>{sharedVocabularyStatus === 'unconfigured' ? 'Chưa cấu hình Supabase' : sharedVocabularyStatus === 'error' ? 'Không tải được kho từ' : !settings.levels.length ? 'Chọn cấp độ để bắt đầu' : 'Không tìm thấy từ phù hợp'}</h2><p>{sharedVocabularyStatus === 'unconfigured' ? 'Hãy cấu hình kết nối Supabase để đọc kho từ vựng.' : sharedVocabularyStatus === 'error' ? 'Kiểm tra kết nối và quyền đọc bảng kotoba_vocabulary trong Supabase.' : !settings.levels.length ? 'Chưa chọn cấp độ nào nên ứng dụng chưa đọc từ vựng từ Supabase.' : 'Thử chọn thêm cấp độ hoặc loại từ khác.'}</p>{sharedVocabularyStatus === 'unconfigured' || sharedVocabularyStatus === 'error' ? <button className="primary-small" onClick={() => sharedVocabularyStatus === 'error' ? loadVocabularyLevels(settings.levels) : setModal('sync')}><RotateCcw size={15} /> {sharedVocabularyStatus === 'error' ? 'Thử tải lại' : 'Cấu hình kết nối'}</button> : settings.levels.length === 0 ? <button className="primary-small" onClick={() => setSettings({ ...settings, levels: vocabularyLevels, type: 'Tất cả' })}><RotateCcw size={15} /> Tải tất cả cấp độ</button> : <button className="primary-small" onClick={() => setSettings({ ...settings, levels: [], type: 'Tất cả' })}><RotateCcw size={15} /> Xóa bộ lọc cấp độ</button>}</div>
           )}
         </>
       ) : <AlphabetTab />}
 
       <footer className="app-footer"><span>MADE FOR THE LOVE OF WORDS <span className="footer-heart">✳</span></span><a className="data-attribution" href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" target="_blank" rel="noreferrer" title="OpenJLPT, JMdict/EDRDG, Unicode Unihan, OpenCC và hanviet-pinyin-wordlist">DATA: OPENJLPT · JMdict/EDRDG · UNIHAN · OPENCC</a><span><Keyboard size={13} /> GÕ ĐỂ NHỚ · NHỚ ĐỂ DÙNG</span><button onClick={() => setModal('database')}>KHO HỌC TẬP <ArrowDown size={12} /></button></footer>
 
-      {modal === 'database' && <DatabaseModal words={words} progress={progress} canEdit={supabaseConfigured && Boolean(cloudSync.user)} isShared={supabaseConfigured} onRequestEditAccess={() => setModal('sync')} onClose={() => setModal('')} onToast={showToast} onAddWords={persistWords} onRetryLoad={() => {
-        setSharedVocabularyStatus('loading')
-        fetchSharedVocabulary().then((sharedWords) => {
-          setWords(sharedWords)
-          setSharedVocabularyStatus('loaded')
-        }).catch((error) => {
-          console.error('Không thể tải kho học tập từ Supabase.', error)
-          setWords([])
-          setSharedVocabularyStatus('error')
-          showToast('Không tải được kho từ Supabase.')
-        })
+      {modal === 'database' && <DatabaseModal words={words} progress={progress} selectedLevels={settings.levels} canEdit={supabaseConfigured && Boolean(cloudSync.user)} isShared={supabaseConfigured} onRequestEditAccess={() => setModal('sync')} onClose={() => setModal('')} onToast={showToast} onAddWords={persistWords} onRetryLoad={() => {
+        if (!settings.levels.length) {
+          showToast('Chọn cấp độ trước để tải dữ liệu từ Supabase.')
+          return
+        }
+        loadVocabularyLevels(settings.levels)
       }} />}
       {modal === 'stats' && <StatsModal words={words} progress={progress} session={{ ...session, wpm }} onClose={() => setModal('')} onPracticeMissed={(ids) => startReview(ids, 'missed')} onPracticeLearned={(ids) => startReview(ids, 'learned')} />}
       {modal === 'sync' && <SyncModal sync={cloudSync} onClose={() => setModal('')} />}
       {toast && <div className="toast" role="status">{toast}</div>}
+      </div>
     </main>
   )
 }

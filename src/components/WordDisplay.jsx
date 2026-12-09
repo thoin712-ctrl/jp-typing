@@ -31,8 +31,6 @@ function draftFromWord(word) {
       .map((item) => [item.ja, item.en].filter(Boolean).join(' | '))
       .join('\n'),
     pos_codes: (word.pos_codes || []).join(', '),
-    source_url: word.source_url || '',
-    source_license: word.source_license || '',
   }
 }
 
@@ -72,8 +70,6 @@ function updatedWordFromDraft(word, draft) {
     related_words: relatedWords,
     examples,
     pos_codes: splitList(draft.pos_codes),
-    source_url: draft.source_url.trim(),
-    source_license: draft.source_license.trim(),
   }
 }
 
@@ -179,8 +175,6 @@ export default function WordDisplay({ word, progress, visibility, setVisibility,
             <section className="revealed-detail-section"><strong>Ghi chú</strong><p>{word.notes}</p></section>
           )}
           {word.pos_codes?.length > 0 && <p className="revealed-meta">Mã từ loại: {word.pos_codes.join(', ')}</p>}
-          {word.source_url && <p className="revealed-meta">Nguồn: {word.source_url}</p>}
-          {word.source_license && <p className="revealed-meta">Giấy phép: {word.source_license}</p>}
         </div>
       )}
 
@@ -215,8 +209,6 @@ export default function WordDisplay({ word, progress, visibility, setVisibility,
               <label>Từ liên quan<textarea disabled={saving} rows={3} value={draft.related_words} onChange={(event) => setField('related_words', event.target.value)} placeholder="mỗi dòng: từ | cách đọc | nghĩa" /></label>
               <label>Ví dụ<textarea disabled={saving} rows={4} value={draft.examples} onChange={(event) => setField('examples', event.target.value)} placeholder="mỗi dòng: câu tiếng Nhật | nghĩa tiếng Việt/Anh" /></label>
               <label>Mã từ loại<input disabled={saving} value={draft.pos_codes} onChange={(event) => setField('pos_codes', event.target.value)} /></label>
-              <label>Nguồn dữ liệu<input disabled={saving} value={draft.source_url} onChange={(event) => setField('source_url', event.target.value)} /></label>
-              <label>Giấy phép<input disabled={saving} value={draft.source_license} onChange={(event) => setField('source_license', event.target.value)} /></label>
               {editError && <div className="inline-error" role="alert">{editError}</div>}
               <div className="word-editor-actions"><button type="button" className="secondary-button" disabled={saving} onClick={() => { setEditing(false); setDraft(draftFromWord(word)); setEditError('') }}>Hủy</button><button type="submit" className="primary-small" disabled={saving}><Check size={14} /> {saving ? 'Đang lưu…' : 'Lưu lên Supabase'}</button></div>
             </form>
