@@ -1,0 +1,397 @@
+﻿Trang,Kanji,Âm đọc,Hán Việt & Nghĩa,Từ vựng 1,Từ vựng 2,Từ vựng 3,Từ vựng 4,Từ vựng 5
+1,光,コウ,"QUANG, tia sáng","観光 (かんこう) - tham quan, du lịch","光景 (こうけい) - quang cảnh, cảnh tượng",日光 (にっこう) - ánh nắng mặt trời,"光る (ひかる) - phát sáng, chiếu sáng",光 (ひかり) - ánh sáng
+1,政,セイ,"CHÍNH, chính trị",市政 (しせい) - chính quyền thành phố,政治 (せいじ) - chính trị,政局 (せいきょく) - tình hình chính trị,"内政 (ないせい) - nội chính, việc nội bộ",郵政 (ゆうせい) - bưu chính
+1,的,テキ,"ĐÍCH, đích","一般的 (いっぱんてき) - phổ biến, chung chung",目的 (もくてき) - mục đích,基本的 (きほんてき) - cơ bản,精神的 (せいしんてき) - thuộc về tinh thần,"的を外す (まとをはずす) - trượt mục tiêu, kh..."
+1,阪,ハン,"PHẢN, dốc",阪神間 (はんしんかん) - Khu vực giữa Osaka v...,大阪駅 (おおさかえき) - Ga Osaka,阪大 (はんだい) - Đại học Osaka (viết tắt),京阪 (けいはん) - Vùng Kyoto-Osaka,大阪湾 (おおさかわん) - Vịnh Osaka
+1,議,ギ,"NGHỊ, bàn bạc","議案 (ぎあん) - dự thảo luật, nghị án",決議 (けつぎ) - nghị quyết,"異議 (いぎ) - dị nghị, sự phản đối","提議 (ていぎ) - đề nghị, đề xuất","不思議 (ふしぎ) - kỳ lạ, kỳ diệu"
+1,路,ロ,"LỘ, đường",線路 (せんろ) - đường ray,航路 (こうろ) - tuyến đường hàng hải/hàng...,"通路 (つうろ) - lối đi, đường thông","道路 (どうろ) - đường bộ, đường cái",路地 (ろじ) - ngõ hẻm
+1,民,ミン,"DÂN, dân chúng",民主 (みんしゅ) - dân chủ,"移民 (いみん) - di dân, người nhập cư","庶民 (しょみん) - dân thường, bình dân",漁民 (ぎょみん) - ngư dân,民宿 (みんしゅく) - nhà trọ kiểu gia đình
+1,科,カ,"KHOA, khoa",外科 (げか) - ngoại khoa,小児科 (しょうにか) - khoa nhi,眼科 (がんか) - nhãn khoa,内科 (ないか) - nội khoa,精神科 (せいしんか) - khoa tâm thần
+1,積,セキ,"TÍCH, tích lũy","累積 (るいせき) - lũy tích, sự dồn lại",集積 (しゅうせき) - sự chất đống,"蓄積 (ちくせき) - tích tụ, tích lũy",積み木 (つみき) - trò chơi xếp hình bằng gỗ,積み込み (つみこみ) - việc bốc xếp hàng lên...
+1,連,レン,"LIÊN, liên kết",国連 (こくれん) - Liên Hợp Quốc,"連続 (れんぞく) - liên tục, liên tiếp",連休 (れんきゅう) - kỳ nghỉ dài liên tiếp,"連日 (れんじつ) - nhiều ngày liền, ngày này...","関連 (かんれん) - liên quan, mối liên hệ"
+1,他,タ,"THA, khác","排他 (はいた) - bài trừ, loại trừ",他のもの (ほかのもの) - another thing; othe...,"他力 (たりき) - lực từ bên ngoài, nhờ vả ng...",自他 (じた) - mình và người khác,"他人 (たにん) - người lạ, người khác"
+1,対,タイ,"ĐỐI, đối diện","対策 (たいさく) - biện pháp, đối sách","対照 (たいしょう) - đối chiếu, tương phản","反対 (はんたい) - phản đối, ngược lại","対等 (たいとう) - bình đẳng, ngang bằng","対戦 (たいせん) - đấu đầu, thi đấu"
+1,処,ショ,"XỬ, xử lý",此处 (ここ) - chỗ này,其処 (そこ) - chỗ đó,処方箋 (しょほうせん) - đơn thuốc,"処遇 (しょぐう) - đối đãi, đối xử","出処 (しゅっしょ) - nguồn gốc, xuất xứ"
+1,部,ブ,"BỘ, bộ phận","部品 (ぶひん) - linh kiện, phụ tùng","支部 (しぶ) - chi nhánh, chi bộ","部門 (ぶもん) - lĩnh vực, mảng, khoa","本部 (ほんぶ) - trụ sở chính, đại bản doanh",部員 (ぶいん) - thành viên câu lạc bộ/phòn...
+1,合,ゴウ,"HỢP, hợp","連合 (れんごう) - liên hiệp, liên minh",知り合う (しりあう) - quen biết,総合 (そうごう) - tổng hợp,"似合う (にあう) - hợp, xứng","具合 (ぐあい) - tình trạng, sức khỏe"
+1,太,タイ,"THÁI, to",皇太子 (こうたいし) - thái tử,丸太 (まるた) - khúc gỗ tròn,太陰暦 (たいいんれき) - âm lịch,"太い (ふとい) - béo, dày","太っ腹 (ふとっぱら) - hào phóng, rộng lượng"
+1,客,キャク,"KHÁCH, khách",客足 (きゃくあし) - lượng khách ghé thăm,お客さん (おきゃくさん) - 1. Khách; khách hà...,"顧客 (こきゃく) - khách hàng, thân chủ",常客 (じょうきゃく) - khách quen,観客 (かんきゃく) - khán giả
+1,市,シ,"THỊ, thị trấn",市町村 (しちょうそん) - các đơn vị hành chín...,"市場 (しじょう) - thị trường (kinh tế, chứn...",古本市 (ふるほんいち) - hội chợ sách cũ,"市外 (しがい) - ngoại thành, ngoài thành p...",朝市 (あさいち) - chợ sáng
+2,内,ナイ,"NỘI, bên trong",圏内 (けんない) - trong phạm vi,校内 (こうない) - trong trường,"内緒 (ないしょ) - bí mật, riêng tư",車内 (しゃない) - 1. bên trong một xe ngựa,内戦 (ないせん) - nội chiến
+2,否,ヒ,"PHỦ, phủ định",賛否 (さんぴ) - sự tán thành và phản đối,"否定 (ひてい) - phủ định, phủ nhận",良否 (りょうひ) - chất lượng tốt hay xấu,"否む (いなむ) - từ chối, phủ nhận",登校拒否 (とうこうきょひ) - sự trốn học
+2,師,シ,"SƯ, thầy",教師 (きょうし) - giáo viên,理容師 (りようし) - thợ cắt tóc,美容師 (びようし) - thợ làm tóc/thẩm mỹ,薬剤師 (やくざいし) - dược sĩ,師匠 (ししょう) - sư phụ/bậc thầy
+2,相,ソウ,"TƯƠNG, tương tác","相応 (そうおう) - tương ứng, phù hợp",手相 (てそう) - xem chỉ tay,"相当 (そうとう) - tương đương, khá là",相場 (あいば) - giá thị trường,"人相 (にんそう) - nhân tướng, diện mạo"
+2,定,テイ,"ĐỊNH, quy định",定休日 (ていきゅうび) - ngày nghỉ định kỳ,"推定 (すいてい) - ước tính, giả định",決定 (けってい) - quyết định,"定め (さだめ) - số phận, quy định","予定 (よてい) - dự định, kế hoạch"
+2,登,トウ,"ĐĂNG, leo lên","登壇 (とうだん) - sự lên diễn đàn, lên bục p...","登り下り (のぼりくだり) - sự lên xuống, đoạn...",登園 (とうえん) - sự đi học mẫu giáo,登り坂 (のぼりざか) - dốc lên,"登場 (とうじょう) - sự xuất hiện, ra mắt (tr..."
+2,回,カイ,"HỒI, lần",回収 (かいしゅう) - thu hồi,何回 (なんかい) - mấy lần,"言い回し (いいまわし) - cách nói, cách diễn...",一回 (いっかい) - một lần,回り道 (まわりみち) - đường vòng
+2,易,エキ,"DỊCH, dễ",自由貿易 (じゆうぼうえき) - tự do thương mại,易学 (えきがく) - kinh dịch,簡易宿所 (かんいしゅくしょ) - nhà trọ bình dân,"容易 (ようい) - dễ dàng, đơn giản","交易 (こうえき) - giao thương, trao đổi"
+2,速,ソク,"TỐC, nhanh","加速 (かそく) - tăng tốc, gia tốc",減速 (げんそく) - giảm tốc độ,音速 (おんそく) - tốc độ âm thanh,"早速 (さっそく) - ngay lập tức, tức thì",風速 (ふうそく) - tốc độ gió
+2,選,セン,"TUYỂN, tuyển chọn",予選 (よせん) - vòng loại,"選定 (せんてい) - tuyển định, lựa chọn",特選 (とくせん) - tuyển chọn đặc biệt,選択 (せんたく) - lựa chọn,自選 (じせん) - tự chọn
+2,存,ソン,"TỒN, tồn tại","所存 (しょぞん) - suy nghĩ, ý định","温存 (おんぞん) - giữ gìn, bảo tồn (sức lực,...","存在 (そんざい) - tồn tại, sự có mặt","生存 (せいぞん) - sinh tồn, sống sót",存廃 (そんぱい) - duy trì hay bãi bỏ
+2,米,ベイ,"MỄ, gạo",米国 (べいこく) - nước Mỹ,精米 (せいまい) - việc xát gạo,玄米 (げんまい) - gạo lứt,欧米 (おうべい) - Âu Mỹ,米屋 (こめや) - cửa hàng gạo
+2,実,ジツ,"THỰC, thực chất",現実 (げんじつ) - hiện thực,実績 (じっせき) - thành tích thực tế,事実 (じじつ) - sự thật,"忠実 (ちゅうじつ) - trung thực, trung thành",実感 (じっかん) - cảm nhận thực tế
+2,飛,ヒ,"PHI, bay","飛び込む (とびこむ) - nhảy vào, lao vào",飛行機 (ひこうき) - máy bay,飛行場 (ひこうじょう) - sân bay,"飛沫 (ひまつ) - giọt bắn, bọt nước","雄飛 (ゆうひ) - tung cánh, hoạt động mạnh m..."
+2,殺,サツ,"SÁT, giết","必殺 (ひっさつ) - đòn chí mạng, chắc chắn g...","黙殺 (もくさつ) - phớt lờ, không thèm để ý",他殺 (たさつ) - bị người khác giết (không p...,"殺菌 (さっきん) - sát khuẩn, diệt khuẩn","自殺 (じさつ) - tự sát, tự tử"
+2,関,カン,"QUAN, liên quan","機関 (きかん) - cơ quan, tổ chức, động cơ",関西 (かんさい) - vùng Kansai,関所 (せきしょ) - trạm kiểm soát (thời xưa),関節 (かんせつ) - khớp xương,"関心 (かんしん) - sự quan tâm, hứng thú"
+2,号,ゴウ,"HIỆU, hiệu","記号 (きごう) - ký hiệu, biểu tượng",電話番号 (でんわばんごう) - số điện thoại,"略号 (りゃくごう) - tên viết tắt, ký hiệu vi...","号泣 (ごうきゅう) - khóc nức nở, khóc lớn","暗証番号 (あんしょうばんごう) - mã PIN, mật kh..."
+2,決,ケツ,"QUYẾT, quyết định",決まる (きまる) - được quyết định (tự động...,"決まり (きまり) - quy định, quy tắc",多数決 (たすうけつ) - biểu quyết theo đa số,先決 (せんけつ) - ưu tiên hàng đầu,決心 (けっしん) - quyết tâm
+3,全,ゼン,"TOÀN, toàn bộ","全力 (ぜんりょく) - toàn lực, hết sức",全員 (ぜんいん) - tất cả mọi người,"全般 (ぜんぱん) - tổng thể, nói chung","健全 (けんぜん) - lành mạnh, khỏe mạnh","全開 (ぜんかい) - mở hết cỡ, mở hoàn toàn"
+3,単,タン,"ĐƠN, đơn","単純 (たんじゅん) - đơn giản, đơn thuần",単数 (たんすう) - số ít,"単なる (たんなる) - chỉ là, đơn thuần",単語 (たんご) - từ vựng,簡単 (かんたん) - đơn giản
+3,座,ザ,"TỌA, ngồi",座り心地 (すわりごこち) - cảm giác khi ngồi,座敷 (ざしき) - phòng chiếu Tatami kiểu Nh...,座薬 (ざやく) - thuốc đặt (hậu môn),"王座 (おうざ) - ngai vàng, ngôi vua","台座 (だいざ) - chân đế, bệ đỡ"
+3,表,ヒョウ,"BIỂU, bề mặt",表れ (あらわれ) - sự biểu lộ; sự vắt; sự chỉ,辞表 (じひょう) - đơn từ chức,"代表 (だいひょう) - đại diện, đại biểu","表れる (あらわれる) - lộ ra, xuất hiện","表彰 (ひょうしょう) - biểu dương, khen thưởng"
+3,戦,セン,"CHIẾN, chiến tranh","戦闘 (せんとう) - chiến đấu, trận đánh",戦争 (せんそう) - chiến tranh,戦術 (せんじゅつ) - chiến thuật,"作戦 (さくせん) - chiến thuật, kế hoạch",延長戦 (えんちょうせん) - hiệp phụ
+3,破,ハ,"PHÁ, phá vỡ",破れる (ばれる) - bị rách,破風 (はふ) - mái đầu hồi,突破 (とっぱ) - đột phá,破線 (はせん) - đường nét đứt,破門 (はもん) - trục xuất khỏi môn phái
+3,経,ケイ,"KINH, kinh...","経典 (けいてん) - sách kinh điển, kinh Phật",経験 (けいけん) - kinh nghiệm,"経緯 (けいい) - nguyên do, chi tiết diễn bi...",経済 (けいざい) - kinh tế,"経路 (けいろ) - lộ trình, tuyến đường"
+3,除,ジョ,"TRỪ, trừ","除草 (じょそう) - dọn cỏ, diệt cỏ","除菌 (じょきん) - diệt khuẩn, kháng khuẩn","除く (のぞく) - loại bỏ, ngoại trừ","控除 (こうじょ) - khấu trừ (thuế, lương)","除去 (じょきょ) - loại bỏ, loại trừ"
+3,完,カン,"HOÀN, hoàn thành","完納 (かんのう) - nộp đủ, đóng đủ",完売 (かんばい) - bán hết,完熟 (かんじゅく) - chín muồi,完治 (かんち) - bình phục hoàn toàn,完成 (かんせい) - hoàn thành
+3,最,サイ,"TỐI, tối đa",最寄り (もより) - gần nhất,最大 (さいだい) - lớn nhất,最優先 (さいゆうせん) - ưu tiên hàng đầu,最初 (さいしょ) - đầu tiên,最新 (さいしん) - mới nhất
+3,現,ゲン,"HIỆN, hiện tại",出現 (しゅつげん) - xuất hiện,"現代 (げんだい) - hiện đại, ngày nay","表現 (ひょうげん) - biểu hiện, diễn đạt",現職 (げんしょく) - đương chức,"現場 (げんば) - hiện trường, công trường"
+3,降,コウ,"GIÁNG, giáng xuống",降車 (こうしゃ) - xuống xe,"降り口 (おりぐち) - lối xuống (xe, tàu)","降下 (こうか) - rơi xuống, hạ xuống","降り出す (ふりだす) - bắt đầu rơi (mưa, tuyế...","土砂降り (どしゃぶり) - mưa xối xả, mưa như..."
+3,調,チョウ,"ĐIỀU, điệu (âm)","調節 (ちょうせつ) - điều tiết, điều chỉnh",語調 (ごちょう) - giọng điệu,"調う (ととのう) - được chuẩn bị, sẵn sàng",調味料 (ちょうみりょう) - gia vị,"歩調 (ほちょう) - bước đi, nhịp độ"
+3,責,セキ,"TRÁCH, trách",自己責任 (じこせきにん) - tự chịu trách nhiệ...,責任 (せきにん) - trách nhiệm,自責 (じせき) - tự trách mình,無責任 (むせきにん) - vô trách nhiệm,刑事責任 (けいじせきにん) - trách nhiệm hình...
+3,化,カ,"HOÁ, biến hóa",映画化 (えいがか) - chuyển thể thành phim,温暖化 (おんだんか) - sự nóng lên toàn cầu,進化 (しんか) - tiến hóa,"化ける (ばける) - biến hóa, cải trang","強化 (きょうか) - tăng cường, củng cố"
+3,捕,ホ,"BỘ, bắt",捕縛 (ほばく) - bắt trói,捕虜 (ほりょ) - tù binh,捕鯨 (ほげい) - đánh bắt cá voi,"捕獲 (ほかく) - bắt giữ, đánh bắt",捕虫 (ほちゅう) - bắt côn trùng
+3,危,キ,"NGUY, nguy hiểm","危ぶむ (あやぶむ) - lo ngại, nghi ngờ",危険地帯 (きけんちたい) - khu vực nguy hiểm,"危険性 (きけんせい) - tính nguy hiểm, mức độ rủ...","危惧 (きぐ) - lo sợ, e ngại",危険物 (きけんぶつ) - vật liệu nguy hiểm
+3,当,トウ,"ĐƯƠNG, trúng","本当 (ほんとう) - sự thật, thực sự","手当 (てあて) - phụ cấp, sự chữa trị","当分 (とうぶん) - tạm thời, trước mắt","心当たり (こころあたり) - manh mối, sự biết...","相当 (そうとう) - tương đương, khá là"
+4,約,ヤク,"ƯỚC, ước hẹn",婚約 (こんやく) - đính hôn,要約 (ようやく) - tóm tắt,特約 (とくやく) - điều khoản đặc biệt,解約 (かいやく) - hủy bỏ hợp đồng,節約 (せつやく) - tiết kiệm
+4,給,キュウ,"CẤP, cấp phát","支給 (しきゅう) - chi trả, cung cấp",週給 (しゅうきゅう) - lương tuần,"給与 (きゅうよ) - tiền lương, tiền công",初任給 (しょにんきゅう) - lương khởi điểm,"給う (たまう) - ban cho, tặng cho"
+4,苦,ク,"KHỔ, khổ",苦い (にがい) - đắng,"苦痛 (くつう) - đau đớn, thống khổ","苦しい (くるしい) - khổ cực, đau đớn, khó kh...","苦悶 (くもん) - đau đớn, quằn quại","苦境 (くきょう) - cảnh ngộ khó khăn, nghịch..."
+4,首,シュ,"THỦ, cổ",首相 (しゅしょう) - thủ tướng,首位 (しゅい) - vị trí dẫn đầu,首ぶ (しゅぶ) - phần đầu (bộ thủ trong chữ...,"首脳 (しゅのう) - người đứng đầu, lãnh đạo","首ったけ (くびったけ) - say đắm, mê mệt"
+4,法,ホウ,"PHÁP, pháp luật","作法 (さほう) - phép ứng xử, lễ nghi","方法 (ほうほう) - phương pháp, cách thức",立法 (りっぽう) - lập pháp,表現法 (ひょうげんほう) - 1. expression,憲法 (けんぽう) - hiến pháp
+4,迎,ゲイ,"NGHÊNH, nghênh đón",送迎 (そうげい) - đưa đón,出迎え (でむかえ) - việc đi đón,送り迎え (おくりむかえ) - việc đưa đón,"迎合 (げいごう) - sự đón ý, hùa theo",歓送迎会 (かんそうげいかい) - tiệc chia tay v...
+4,園,エン,"VIÊN, vườn",園長 (えんちょう) - hiệu trưởng trường mẫu...,霊園 (れいえん) - nghĩa trang công viên,動物園 (どうぶつえん) - vườn bách thú,幼稚園 (ようちえん) - trường mẫu giáo,学びの園 (まなびのその) - nơi học tập
+4,性,セイ,"TÍNH, giới tính","知性 (ちせい) - trí tuệ, thông minh",安全性 (あんぜんせい) - tính an toàn,"適性 (てきせい) - năng khiếu, sự thích hợp","性質 (せいしつ) - tính chất, đặc tính","性能 (せいのう) - tính năng, hiệu suất"
+4,具,グ,"CỤ, dụng cụ",玩具 (がんぐ) - đồ chơi,"道具 (どうぐ) - công cụ, dụng cụ",具体 (ぐたい) - cụ thể,"不具合 (ふぐあい) - lỗi, hỏng hóc, trục trặc",家具 (かぐ) - đồ nội thất
+4,要,ヨウ,"YẾU, cần",要人 (ようじん) - nhân vật quan trọng,不要 (ふよう) - không cần thiết,要約 (ようやく) - tóm tắt,要る (いる) - cần,"要望 (ようぼう) - nguyện vọng, yêu cầu"
+4,制,セイ,"CHẾ, chế độ","体制 (たいせい) - thể chế, cấu trúc",学制 (がくせい) - hệ thống giáo dục,制服 (せいふく) - đồng phục,"抑制 (よくせい) - ức chế, kiềm chế","制限 (せいげん) - hạn chế, giới hạn"
+4,辞,ジ,"TỪ, từ","祝辞 (しゅくじ) - lời chúc mừng, diễn văn c...","辞退 (じたい) - từ chối, khước từ",弔辞 (ちょうじ) - điếu văn,英和辞典 (えいわじてん) - từ điển Anh-Nhật,"お世辞 (おせじ) - sự nịnh nọt, lời khen xã..."
+4,因,イン,"NHÂN, nhân","因る (よる) - do, phụ thuộc vào",主因 (しゅいん) - nguyên nhân chính,因果 (いんが) - nhân quả,一因 (いちいん) - một nguyên nhân,原因 (げんいん) - nguyên nhân
+4,治,ジ,"TRỊ, trị vì",政治 (せいじ) - chính trị,明治 (めいじ) - thời kỳ Minh Trị,自治 (じち) - tự trị,不治 (ふち) - không chữa được (bệnh nan y),"治水 (ちすい) - trị thủy, kiểm soát lũ lụt"
+4,務,ム,"VỤ, nhiệm vụ",債務 (さいむ) - khoản nợ,"法務 (ほうむ) - pháp vụ, tư pháp",総務 (そうむ) - tổng vụ,任務 (にんむ) - nhiệm vụ,税務署 (ぜいむしょ) - cục thuế
+4,馬,バ,"MÃ, con ngựa",落馬 (らくば) - ngã ngựa,子馬 (こうま) - ngựa con,乗馬 (じょうば) - cưỡi ngựa,競馬 (けいば) - đua ngựa,馬肉 (ばにく) - thịt ngựa
+4,愛,アイ,"ÁI, ái","愛用 (あいよう) - thích dùng, dùng quen",愛犬 (あいけん) - chó cưng,"慈愛 (じあい) - lòng nhân từ, âu yếm",愛妻 (あいさい) - vợ yêu,博愛 (はくあい) - lòng bác ái
+4,成,セイ,"THÀNH, trở thành","成長 (せいちょう) - trưởng thành, phát triển","賛成 (さんせい) - tán thành, đồng ý",成人 (せいじん) - người trưởng thành,"熟成 (じゅくせい) - chín muồi, lên men","成す (なす) - làm thành, hình thành"
+5,富,フ,"PHÚ, phú",豊富な (ほうふな) - sự nhiều; sự giàu có; sự...,国富 (こくふ) - sự giàu có của quốc gia,富源 (ふげん) - tài nguyên phong phú,巨富 (きょふ) - khối tài sản khổng lồ,貧富 (ひんぷ) - giàu và nghèo
+5,期,キ,"KỲ, kỳ hạn",初期 (しょき) - giai đoạn đầu,"最期 (さいご) - phút lâm chung, cuối đời",延期 (えんき) - trì hoãn,思春期 (ししゅんき) - tuổi dậy thì,長期 (ちょうき) - dài hạn
+5,取,シュ,"THỦ, lấy","聞き取る (ききとる) - nghe hiểu, nghe lấy t...","取り消す (とりけす) - hủy bỏ, thu hồi","取る (とる) - lấy, cầm, nắm","採取 (さいしゅ) - thu thập, lấy mẫu","進取 (しんしゅ) - cầu tiến, chủ động"
+5,彼,ヒ,"BỈ, bì","彼我 (ひが) - mình và người, hai bên",彼女ら (かのじょら) - các cô ấy,"彼奴 (あいつ) - gã ấy, thằng đó (thô lỗ)","彼処 (あそこ) - chỗ kia, đằng kia","彼女 (かのじょ) - cô ấy, bạn gái"
+5,未,ミ,"VỊ, chưa","未満 (みまん) - dưới, ít hơn (dùng sau số l...","未定 (みてい) - chưa định, chưa quyết định",未払い (みはらい) - chưa thanh toán,未婚 (みこん) - chưa kết hôn,前代未聞 (ぜんだいみもん) - chưa từng có từ t...
+5,都,ト,"ĐÔ, kinh đô","都市 (とし) - đô thị, thành phố",遷都 (せんと) - dời đô,都内 (とない) - nội thành (thường chỉ Toky...,花の都 (はなのみやこ) - kinh đô hoa lệ,都営 (とえい) - do thành phố quản lý
+5,和,ワ,"HÒA, hòa hợp",和室 (わしつ) - phòng kiểu Nhật,和英 (わえい) - Nhật-Anh,"温和 (おんわ) - ôn hòa, nhẹ nhàng","緩和 (かんわ) - nới lỏng, giảm bớt","和らげる (やわらげる) - làm dịu đi, làm nhẹ..."
+5,舞,ブ,"VŨ, nhảy múa",歌舞伎 (かぶき) - kịch Kabuki,舞い (まい) - điệu nhảy,舞妓 (まいこ) - kỹ nữ học việc,乱舞 (らんぶ) - nhảy múa loạn xạ,"舞う (まう) - nhảy múa, bay lượn"
+5,亡,ボウ,"VONG, vong","亡くす (なくす) - làm mất, mất (người thân)","亡命 (ぼうめい) - lưu vong, tị nạn chính trị","逃亡 (とうぼう) - đào tẩu, bỏ trốn","滅亡 (めつぼう) - diệt vong, sụp đổ","亡霊 (ぼうれい) - vong linh, hồn ma"
+5,機,キ,"CƠ, cơ chế",機械 (きかい) - máy móc,機織り (はたおり) - việc dệt vải,危機 (きき) - khủng hoảng,販売機 (はんばいき) - (từ Mỹ,洗濯機 (せんたくき) - máy giặt
+5,冷,レイ,"LÃNH, lạnh","冷酷 (れいこく) - tàn nhẫn, lạnh lùng",冷ます (さます) - làm nguội,"冷やかす (ひやかす) - chế giễu, trêu chọc, x...","冷やす (ひやす) - làm lạnh, làm mát","冷める (さめる) - nguội đi (đồ ăn, tình cảm)"
+5,平,ヘイ,"BÌNH, phẳng",公平 (こうへい) - công bằng,平ら (たいら) - bằng phẳng,平成 (へいせい) - thời đại Bình Thành,平面 (へいめん) - mặt phẳng,平社員 (ひらしゃいん) - nhân viên quèn
+5,加,カ,"GIA, thêm",参加 (さんか) - tham gia,"加湿器 (かしつき) - máy phun sương, máy tạo...","加速 (かそく) - gia tốc, tăng tốc",増加 (ぞうか) - tăng lên,"加える (くわえる) - thêm vào, bao gồm"
+5,適,テキ,"THÍCH, thích hợp","適正 (てきせい) - hợp lý, đúng đắn",不適 (ふてき) - không thích hợp,"適う (かなう) - hợp với, phù hợp với","適格 (てきかく) - đủ tư cách, đủ điều kiện",適量 (てきりょう) - liều lượng vừa đủ
+5,受,ジュ,"THỤ, nhận","受かる (うかる) - thi đỗ, vượt qua kỳ thi","受ける (うける) - nhận, dự thi","受諾 (じゅだく) - chấp nhận (lời mời, đề ngh...","受信 (じゅしん) - nhận tin nhắn, nhận tín h...",受賞 (じゅしょう) - nhận giải thưởng
+5,婦,フ,"PHỤ, phụ nữ",炊事婦 (すいじふ) - nữ đầu bếp,老婦人 (ろうふじん) - bà lão,毒婦 (どくふ) - người đàn bà độc ác,妊婦 (にんぷ) - phụ nữ mang thai,掃除婦 (そうじふ) - nữ nhân viên vệ sinh
+5,寄,キ,"KÍ, ghé vào","寄贈者 (きぞうしゃ) - người tặng, người quy...","寄せる (よせる) - ghé sát, tập trung lại, g...",寄生 (きせい) - ký sinh,"寄託 (きたく) - gửi gắm, ủy thác",立ち寄る (たちよる) - ghé ngang qua
+5,続,ゾク,"TỤC, tiếp tục","続き (つづき) - phần tiếp theo, sự tiếp nối",続く (つづく) - tiếp tục (tự động từ),続報 (ぞくほう) - tin tức tiếp theo,"連続 (れんぞく) - liên tục, liên tiếp","永続 (えいぞく) - vĩnh cửu, lâu dài"
+6,込,-こ.む,"VÀO, vào",申し込む (もうしこむ) - đăng ký,税込み (ぜいこみ) - bao gồm thuế,"飲み込む (のみこむ) - nuốt, hiểu thấu",しみ込む (しみこむ) - to soak into; to perm...,"煮込む (にこむ) - ninh, hầm"
+6,進,シン,"TIẾN, tiến lên","進入 (しんにゅう) - thâm nhập, tiến vào",進学 (しんがく) - học lên cao,"進呈 (しんてい) - biếu, tặng",先進 (せんしん) - tiên tiến,"進出 (しんしゅつ) - mở rộng, tiến ra (thị trườn..."
+6,数,スウ,"SỐ, con số","数ある (かずある) - nhiều, có nhiều",数え直す (かぞえなおす) - đếm lại,回数 (かいすう) - số lần,点数 (てんすう) - điểm số,分数 (ぶんすう) - phân số
+6,顔,ガン,"NHAN, khuôn mặt",横顔 (よこがお) - khuôn mặt nhìn nghiêng,"顔料 (がんりょう) - sắc tố, phẩm màu",笑顔 (えがお) - khuôn mặt tươi cười,朝顔 (あさがお) - hoa bìm bìm,寝顔 (ねがお) - khuôn mặt lúc ngủ
+6,記,キ,"KÍ, ghi chép",速記 (そっき) - tốc ký,"伝記 (でんき) - tiểu sử, truyện ký","注記 (ちゅうき) - chú thích, ghi chú","記録 (きろく) - kỷ ký, ghi chép","記入 (きにゅう) - điền vào, ghi vào"
+6,類,ルイ,"LOẠI, loại","類推 (るいすい) - suy luận, loại suy","同類 (どうるい) - đồng loại, cùng loại","種類 (しゅるい) - chủng loại, loại","人類 (じんるい) - nhân loại, loài người","類似 (るいじ) - tương tự, giống nhau"
+6,余,ヨ,"DƯ, dư thừa","身に余る (みにあまる) - quá sức, không xứng...","手に余る (てにあまる) - quá tầm tay, khó kiể...","余計 (よけい) - dư thừa, không cần thiết",余韻 (よいん) - dư âm,"余興 (よきょう) - tiết mục phụ, giải trí th..."
+6,初,ショ,"SƠ, lần đầu",初恋 (はつこい) - mối tình đầu,初詣 (はつもうで) - tục lệ đi lễ chùa đầu năm,"初歩 (しょほ) - sơ bộ, những bước đầu",書き初め (かきぞめ) - khai bút đầu xuân,"初心 (しょしん) - tâm thế ban đầu, ý định ba..."
+6,指,シ,"CHỈ, ngón tay",指圧 (しあつ) - bấm huyệt,"目指す (めざす) - nhắm vào, hướng tới",指摘 (してき) - chỉ ra,小指 (こゆび) - ngón út,指先 (ゆびさき) - đầu ngón tay
+6,王,オウ,"VƯƠNG, vua","王道 (おうどう) - con đường chính đạo, cách...",王室 (おうしつ) - hoàng gia,帝王 (ていおう) - đế vương,竜王 (りゅうおう) - long vương,王女 (おうじょ) - công chúa
+6,権,ケン,"QUYỀN, quyền lực","債権 (さいけん) - trái quyền, quyền đòi nợ",人権 (じんけん) - nhân quyền,政権 (せいけん) - chính quyền,版権 (はんけん) - bản quyền,"権謀 (けんぼう) - quyền mưu, thủ đoạn"
+6,返,ヘン,"PHẢN, trả lại",送り返す (おくりかえす) - gửi trả lại,繰り返す (くりかえす) - lặp lại,読み返す (よみかえす) - đọc lại,返す (かえす) - trả lại,返事 (へんじ) - trả lời
+6,妻,サイ,"THÊ, vợ",先妻 (せんさい) - người vợ trước,亡妻 (ぼうさい) - vợ đã mất,人妻 (ひとづま) - vợ người khác,一夫一妻 (いっぷいっさい) - một chồng một vợ,"妻帯 (さいたい) - sự lấy vợ, có vợ"
+6,支,シ,"CHI, chi nhánh","収支 (しゅうし) - thu chi, thu nhập và chi t...","支え (ささえ) - chỗ dựa, vật chống đỡ","支払い (しはらい) - sự thanh toán, chi trả",支店 (してん) - chi nhánh,"差し支え (さしつかえ) - sự cản trở, phiền ph..."
+6,産,サン,"SẢN, sản phẩm",産地 (さんち) - nơi sản xuất,産着 (うぶぎ) - quần áo sơ sinh,産声 (うぶごえ) - tiếng khóc chào đời,"産む (うむ) - sinh, đẻ",特産 (とくさん) - đặc sản
+6,背,ハイ,"BỐI, lưng","背理 (はいり) - phi lý, nghịch lý",背比べ (せいくらべ) - việc so chiều cao,"背ける (そむける) - quay đi, ngoảnh mặt đi",背泳 (はいえい) - bơi ngửa,背丈 (せたけ) - chiều cao cơ thể
+6,点,テン,"ĐIỂM, điểm","疑問点 (ぎもんてん) - điểm nghi vấn, thắc mắ...","利点 (りてん) - lợi thế, ưu điểm",句読点 (くとうてん) - dấu câu,"点検 (てんけん) - kiểm tra, bảo trì","点々 (てんてん) - lốm đốm, rải rác"
+6,熱,ネツ,"NHIỆT, nhiệt",熱湯 (ねっとう) - nước sôi,"情熱 (じょうねつ) - nhiệt huyết, đam mê","熱気 (ねっき) - hơi nóng, không khí cuồng n...","熱中する (ねっちゅうする) - say mê, mải mê","熱烈な (ねつれつな) - nhiệt liệt, nồng nhiệt"
+7,報,ホウ,"BÁO, báo cáo",朗報 (ろうほう) - tin vui,"報道 (ほうどう) - tin tức, truyền thông",日報 (にっぽう) - báo cáo ngày,"報い (むくい) - quả báo, báo ứng","報復 (ほうふく) - báo thù, trả đũa"
+7,宿,シュク,"TÚC, trú",宿借 (やどかり) - con ốc mượn hồn,"下宿 (げしゅく) - ở trọ, nhà trọ",寄宿舎 (きしゅくしゃ) - ký túc xá,宿題 (しゅくだい) - bài tập về nhà,"宿泊 (しゅくはく) - trọ lại, trú lại"
+7,済,サイ,"TẾ, xong","経済的 (けいざいてき) - mang tính kinh tế, t...","済む (すむ) - xong, kết thúc",登録済み (とうろくずみ) - đã đăng ký,"共済 (きょうさい) - tương trợ, cùng giúp đỡ",支払い済み (はらいずみ) - đã thanh toán
+7,薬,ヤク,"DƯỢC, thuốc",目薬 (めぐすり) - thuốc nhỏ mắt,薬効 (やっこう) - hiệu quả của thuốc,農薬 (のうやく) - thuốc trừ sâu,塗り薬 (ぬりぐすり) - thuốc bôi,薬指 (くすりゆび) - ngón áp út
+7,活,カツ,"HOẠT, sinh hoạt","活躍 (かつやく) - hoạt động tích cực, thành...",活字 (かつじ) - chữ in,婚活 (こんかつ) - tìm kiếm bạn đời,"活かす (いかす) - tận dụng, phát huy","活気 (かっき) - sức sống, sự sôi nổi"
+7,険,ケン,"HIỂM, hiểm","険しい (けわしい) - hiểm trở, dốc, khắt khe","冒険 (ぼうけん) - mạo hiểm, phiêu lưu",険路 (けんろ) - con đường hiểm trở,社会保険 (しゃかいほけん) - bảo hiểm xã hội,雇用保険 (こようほけん) - bảo hiểm thất nghi...
+7,原,ゲン,"NGUYÊN, nguyên th...",原則 (げんそく) - nguyên tắc,"原点 (げんてん) - điểm gốc, điểm xuất phát",秋葉原 (あきはばら) - Akihabara (địa danh),原因 (げんいん) - nguyên nhân,野原 (のはら) - cánh đồng
+7,頼,ライ,"LẠI, nhờ cậy","頼もしい (たのもしい) - đáng tin cậy, đầy hứ...",人頼り (ひとだより) - dựa dẫm vào người khác,信頼度 (しんらいど) - mức độ tin cậy,"頼む (たのむ) - nhờ vả, yêu cầu","頼り (たより) - sự tin cậy, chỗ dựa"
+7,共,キョウ,"CỘNG, cùng nhau",共和 (きょうわ) - cộng hòa,私共 (わたくしども) - chúng tôi (khiêm nhườn...,共産主義 (きょうさんしゅぎ) - chủ nghĩa cộng...,共通語 (きょうつうご) - 1. tiếng phổ thông; n...,公共 (こうきょう) - công cộng
+7,覚,カク,"GIÁC, giác","不覚 (ふかく) - bất giác, sơ suất, thất bại",聴覚 (ちょうかく) - thính giác,"覚え (おぼえ) - trí nhớ, sự ghi nhớ",嗅覚 (きゅうかく) - khứu giác,幻覚 (げんかく) - ảo giác
+7,得,トク,"ĐẮC, được","損得 (そんとく) - lỗ lãi, thiệt hơn","得る (える) - đạt được, có được","習得 (しゅうとく) - học tập, lĩnh hội (kỹ nă...",心得 (こころえ) - sự biết,"獲得 (かくとく) - thu được, gặt hái được"
+7,船,セン,"THUYỀN, thuyền",船旅 (ふなたび) - chuyến du lịch bằng tàu,船体 (せんたい) - thân tàu,船便 (ふなびん) - gửi bằng đường biển,釣り船 (つりぶね) - thuyền câu cá,造船 (ぞうせん) - đóng tàu
+7,解,カイ,"GIẢI, giải thích",解雇 (かいこ) - sa thải,誤解 (ごかい) - hiểu lầm,"解く (とく) - giải quyết, cởi bỏ","見解 (けんかい) - quan điểm, ý kiến",正解 (せいかい) - câu trả lời đúng
+7,途,ト,"ĐỒ, đường lối","途端 (とたん) - ngay khi, vừa mới","前途有望 (ぜんとゆうぼう) - tiền đồ xán lạn,...",帰途 (きと) - đường về,"途切れる (とぎれる) - bị gián đoạn, ngừng","途中 (とちゅう) - giữa đường, đang dở dang"
+7,交,コウ,"GIAO, giao nhau","交わる (まじわる) - giao nhau, kết giao",交流 (こうりゅう) - giao lưu,"交ぜる (まぜる) - trộn, làm lẫn lộn",交通 (こうつう) - giao thông,"交じる (まじる) - lẫn vào, bị lẫn vào"
+7,許,キョ,"HỨA, cho phép",再許可 (さいきょか) - cấp phép lại,許可証 (きょかしょう) - giấy phép,"許諾 (きょだく) - sự chấp thuận, đồng ý","許し (ゆるし) - sự tha thứ, sự cho phép",仮免許 (かりめんきょ) - bằng lái tạm thời
+7,抜,バツ,"BẠT, bạt","抜かす (ぬかす) - bỏ sót, bỏ qua","抜去 (ばっきょ) - loại bỏ, rút bỏ","抜け出す (ぬけだす) - chuồn, lẻn ra",抜き打ち (ぬきうち) - rút kiếm đánh bất ngờ...,"抜く (ぬく) - nhổ, rút, bỏ ra"
+7,資,シ,"TƯ, tài sản","資本 (しほん) - vốn, tư bản","資金 (しきん) - tiền vốn, quỹ","資料 (しりょう) - tài liệu, dữ liệu",減資 (げんし) - giảm vốn,"天資 (てんし) - thiên tư, tài năng bẩm sinh"
+8,予,ヨ,"DỰ, trước",予習 (よしゅう) - chuẩn bị bài mới,"予定 (よてい) - dự định, kế hoạch","予備 (よび) - dự bị, dự phòng",予測する (よそくする) - sự nói trước; sự đán...,"予言 (よげん) - lời tiên đoán, dự ngôn"
+8,便,ベン,"TIỆN, tiện lợi",利便性 (りべんせい) - tính tiện lợi,"便乗 (びんじょう) - quá giang, lợi dụng cơ h...",航空便 (こうくうびん) - gửi đường hàng không,"便り (たより) - thư từ, tin tức","便りない (たよりない) - không đáng tin, yếu..."
+8,向,コウ,"HƯỚNG, hướng về",風向 (ふうこう) - hướng gió,"動向 (どうこう) - động thái, xu hướng","対向 (たいこう) - sự đối diện, đi ngược chi...",向け (むけ) - dành cho (đối tượng),向かい (むかい) - đối diện
+8,留,リュウ,"LƯU, lưu lại","心留める (こころとめる) - lưu tâm, quan tâm",蒸留 (じょうりゅう) - chưng cất,"留める (とめる) - kẹp, ghim, đính lại",留守番 (るすばん) - trông nhà,"保留 (ほりゅう) - bảo lưu, tạm hoãn"
+8,罪,ザイ,"TỘI, tội",軽罪 (けいざい) - tội nhẹ,罪名 (ざいめい) - tội danh,"罪業 (ざいごう) - tội nghiệp, nghiệp chướng","犯罪 (はんざい) - tội phạm, hành vi phạm tội",犯罪者 (はんざいしゃ) - kẻ phạm tội
+8,際,サイ,"TẾ, dịp","際ど (さいど) - mức độ, giới hạn",際会 (さいかい) - gặp gỡ,実際 (じっさい) - thực tế,"交際 (こうさい) - giao du, hẹn hò","際に (さいに) - khi, vào lúc"
+8,努,ド,"NỖ, nỗ lực","努める (つとめる) - cố gắng, nỗ lực làm gì đ...",努力賞 (どりょくしょう) - giải khuyến khích (...,努力目標 (どりょくもくひょう) - mục tiêu phấn...,"努力家 (どりょくか) - người chăm chỉ, người...","努力 (どりょく) - nỗ lực, cố gắng"
+8,勝,ショウ,"THẮNG, chiến thắng","勝負 (しょうぶ) - cuộc thi đấu, phân định t...",勝ち取る (かちとる) - giành lấy chiến thắng,圧勝 (あっしょう) - thắng áp đảo,勝ち進む (かちすすむ) - thắng và tiến vào v...,連勝 (れんしょう) - thắng liên tiếp
+8,精,セイ,"TINH, tinh","精一杯 (せいいっぱい) - với tất cả sức lực, d...","精査 (せいさ) - kiểm tra kỹ lưỡng, rà soát","精算 (せいさん) - thanh toán, quyết toán (t...","不精 (ぶしょう) - lười biếng, không chăm ch...","精鋭 (せいえい) - tinh nhuệ, thành phần ưu..."
+8,面,メン,"DIỆN, mặt","方面 (ほうめん) - phương diện, hướng",面積 (めんせき) - diện tích,表面 (ひょうめん) - bề mặt,外面 (がいめん) - bề ngoài,面い (おもしろい) - thú vị
+8,告,コク,"CÁO, báo",報告 (ほうこく) - báo cáo,"告げる (つげる) - thông báo, cho biết","勧告 (かんこく) - khuyến cáo, khuyên bảo","告発 (こくはつ) - tố giác, truy tố",告げ口 (つげぐち) - mách lẻo
+8,散,サン,"TÁN, tán","散り散り (ちりぢり) - tan tác, rải rác","散漫 (さんまん) - lơ đãng, tản mạn","閑散 (かんさん) - vắng vẻ, nhàn rỗi",散らかす (ちらかす) - làm bừa bộn,散り際 (ちりぎわ) - thời điểm hoa rụng
+8,反,ハン,"PHẢN, phản đối","反省 (はんせい) - xem xét lại bản thân, tự k...",反り返る (そりかえる) - cong gập về phía sa...,"反抗 (はんこう) - phản kháng, chống đối","反論 (はんろん) - phản bác, tranh luận lại",反物 (たんもの) - cuộn vải (may kimono)
+8,静,セイ,"TĨNH, yên tĩnh",静か (しずか) - yên tĩnh,静止画 (せいしが) - ảnh tĩnh,"動静 (どうせい) - tình hình, động tĩnh","平静 (へいせい) - điềm tĩnh, thanh thản",静けさ (しずけさ) - sự tĩnh lặng
+8,判,ハン,"PHÁN, phán quyết","大判 (おおばん) - khổ lớn (giấy, sách)","批判 (ひはん) - phê bình, chỉ trích",判子 (はんこ) - con dấu cá nhân,"判読 (はんどく) - đọc hiểu, giải mã (chữ khó)","裁判官 (さいばんかん) - thẩm phán, quan tòa"
+8,婚,コン,"HÔN, kết hôn",晩婚 (ばんこん) - kết hôn muộn,新婚 (しんこん) - mới kết hôn,既婚 (きこん) - đã kết hôn,求婚 (きゅうこん) - cầu hôn,成婚 (せいこん) - thành hôn
+8,喜,キ,"HỈ, vui mừng",喜悦 (きえつ) - sự vui mừng hân hoan,"大喜び (おおよろこび) - vui mừng khôn xiết,...","喜色 (きしょく) - vẻ mặt vui mừng, hỷ sắc","悲喜 (ひき) - vui buồn, buồn vui lẫn lộn",狂喜 (きょうき) - vui sướng phát điên
+8,認,ニン,"NHẬN, công nhận",確認 (かくにん) - xác nhận,不承認 (ふしょうにん) - không chấp thuận,確認する (かくにんする) - sự khẳng định; sự...,"認知 (にんち) - nhận tri, nhận thức","認定 (にんてい) - chứng nhận, định rõ"
+9,参,サン,"THAM, tham gia",参画 (さんかく) - tham gia lập kế hoạch,"参照 (さんしょう) - tham chiếu, đối chiếu",参加 (さんか) - tham gia,参上 (さんじょう) - đến thăm (khiêm nhường),お参り (おまいり) - viếng đền chùa
+9,浮,フ,"PHÙ, phù","浮く (うく) - nổi, lơ lửng",浮標 (ふひょう) - phao tiêu,"浮かぶ (うかぶ) - nổi lên, hiện ra (trong đ...","浮遊 (ふゆう) - trôi nổi, lơ lửng","浮かれる (うかれる) - hưng phấn, vui vẻ quá..."
+9,利,リ,"LỢI, lợi ích",権利 (けんり) - quyền lợi,"利益 (りえき) - lợi nhuận, lợi ích","利点 (りてん) - ưu điểm, lợi thế","利害 (りがい) - lợi hại, quyền lợi và tổn t...",便利さ (べんりさ) - 1. tiện nghi; sự khéo lé...
+9,絶,ゼツ,"TUYỆT, tuyệt","絶え絶え (たえだえ) - thoi thóp, đứt quãng","絶対 (ぜったい) - tuyệt đối, nhất định","絶える (たえる) - dừng, ngắt, tuyệt chủng","絶やす (たやす) - diệt trừ, làm tuyệt chủng","絶大 (ぜつだい) - tuyệt đại, cực lớn"
+9,幸,コウ,"HẠNH, hạnh phúc","幸せ (しあわせ) - hạnh phúc, may mắn","薄幸 (はっこう) - bạc mệnh, bất hạnh","幸運 (こううん) - may mắn, vận may","幸い (さいわい) - may mắn, may sao","幸運児 (こううんじ) - người may mắn, đứa trẻ..."
+9,組,ソ,"TỔ, tổ chức",三人組 (さんにんぐみ) - nhóm 3 người,"仕組み (しくみ) - cơ chế, cấu tạo",再組織 (さいそしき) - tái tổ chức,"組む (くむ) - khoanh (tay), hợp tác, lắp gh...","取り組む (とりくむ) - nỗ lực, giải quyết (vấ..."
+9,信,シン,"TÍN, lòng tin","信仰 (しんこう) - tín ngưỡng, đức tin","信用 (しんよう) - tin tưởng, tín nhiệm",信任 (しんにん) - tín nhiệm,"信念 (しんねん) - tín niệm, lòng tin","不信 (ふしん) - không tin tưởng, bất tín"
+9,押,オウ,"ÁP, ấn","押し出す (おしだす) - đẩy ra, ép ra",押し切る (おしきる) - vượt qua (sự phản đối)...,"後押し (あとおし) - sự hỗ trợ, thúc đẩy, hậu...",押し入れ (おしいれ) - tủ âm tường (kiểu Nhậ...,"押し込む (おしこむ) - nhồi nhét, ấn vào tro..."
+9,倒,トウ,"ĐẢO, đổ","倒れる (たおれる) - ngã, đổ, sụp đổ",倒産 (とうさん) - phá sản,切り倒す (きりたおす) - chặt đổ (cây),"罵倒 (ばとう) - chửi rủa, nhục mạ","面倒 (めんどう) - phiền hà, chăm sóc"
+9,在,ザイ,"TẠI, tồn tại",現在 (げんざい) - hiện tại,"潜在 (せんざい) - tiềm tàng, tiềm ẩn","実在 (じつざい) - thực tại, có thật","在職 (ざいしょく) - đang tại chức, đang làm...","自在 (じざい) - tự do, thoải mái"
+9,件,ケン,"KIỆN, vụ việc",条件付き (じょうけんつき) - có điều kiện,"数件 (すうけん) - vài vụ, vài việc",民事事件 (みんじじけん) - vụ án dân sự,"別件 (べっけん) - việc khác, vụ khác","物件 (ぶっけん) - bất động sản, vật phẩm"
+9,等,トウ,"ĐẲNG, đẳng","不等 (ふとう) - bất bình đẳng, không đều",等価 (とうか) - giá trị tương đương,"上等 (じょうとう) - thượng hạng, tuyệt vời","優等生 (ゆうとうせい) - học sinh giỏi, học s...","対等 (たいとう) - ngang hàng, bình đẳng"
+9,側,ソク,"TRẮC, bên",左側 (ひだりがわ) - phía bên trái,外側 (そとがわ) - phía bên ngoài,内側 (うちがわ) - phía bên trong,反対側 (はんたいがわ) - phía ngược lại,"側近 (そっきん) - cận thần, người thân cận"
+9,老,ロウ,"LÃO, già",老いる (おいる) - già đi,若老い (わかおい) - già trước tuổi,老い込む (おいこむ) - trở nên rất già yếu,"老い (おい) - sự già đi, tuổi già","老衰 (ろうすい) - già yếu, suy yếu do tuổi g..."
+9,任,ニン,"NHIỆM, nhiệm vụ",人任せ (ひとまかせ) - phó mặc cho người khác,"任せ (まかせ) - phó mặc, làm theo ý ai đó","任せる (まかせる) - giao phó, phó mặc","任す (まかす) - giao phó, phó mặc",運任せ (うんまかせ) - phó mặc cho vận may
+9,曲,キョク,"KHÚC, khúc","曲げる (まげる) - bẻ cong, uốn nắn","序曲 (じょきょく) - khúc dạo đầu, khúc mở màn",主題曲 (しゅだいきょく) - bài hát chủ đề,選曲 (せんきょく) - chọn nhạc,作曲家 (さっきょくか) - nhạc sĩ sáng tác
+9,引,イン,"DẪN, kéo",引用 (いんよう) - trích dẫn,"引退 (いんたい) - rút lui, giải nghệ, nghỉ h...",引っ越す (ひっこす) - chuyển nhà,"引き分け (ひきわけ) - trận hòa, tỷ số hòa","引火 (いんか) - bắt lửa, bốc cháy"
+9,払,フツ,"PHẤT, phất đi","払う (はらう) - trả tiền, phủi, gạt",月払い (つきばらい) - thanh toán hàng tháng,酔っ払う (よっぱらう) - say rượu,分割払い (ぶんかつばらい) - trả góp,"支払う (しはらう) - chi trả, thanh toán"
+10,庭,テイ,"ĐÌNH, sân","家庭的 (かていてき) - ấm cúng, mang tính gia...",庭石 (にわいし) - đá trang trí sân vườn,坪庭 (つぼにわ) - vườn nhỏ diện tích hẹp,"庭園 (ていえん) - vườn hoa, công viên","家庭 (かてい) - gia đình, tổ ấm"
+10,求,キュウ,"CẦU, yêu cầu","求め (もとめ) - lời yêu cầu, mong muốn",求刑 (きゅうけい) - sự đề nghị mức án (của c...,"求める (もとめる) - tìm kiếm, yêu cầu, đòi h...",求人 (きゅうじん) - tuyển dụng nhân viên,"希求 (ききゅう) - khao khát, hy vọng"
+10,徒,ト,"ĐỒ, đồ đệ",徒食 (としょく) - ăn không ngồi rồi,"徒弟 (とてい) - đệ tử, người học việc","使徒 (しと) - sứ đồ, tông đồ","徒口 (あだぐち) - lời nói suông, tán gẫu",徒競走 (ときょうそう) - cuộc thi chạy bộ
+10,所,ショ,"SỞ, nơi chốn","見所 (みどころ) - điểm đáng xem, chỗ hay",研究所 (けんきゅうじょ) - viện nghiên cứu,"長所 (ちょうしょ) - điểm mạnh, sở trường",台所 (だいどころ) - nhà bếp,"出所 (でどころ) - nguồn gốc, xuất xứ"
+10,勤,キン,"CẦN, chăm chỉ","勤まる (つとまる) - có thể đảm đương, phù h...","勤務 (きんむ) - công việc, làm việc",転勤 (てんきん) - chuyển công tác,"お勤め (つとめ) - công việc, bổn phận",外勤 (がいきん) - công việc bên ngoài
+10,次,ジ,"THỨ, tiếp theo",年次 (ねんじ) - hàng năm,"次第 (しだい) - tùy thuộc vào, ngay sau khi",次週 (じしゅう) - tuần sau,"次に (つぎに) - sau đó, tiếp theo",目次 (もくじ) - mục lục
+10,昨,サク,"TẠC, hôm qua",一昨夜 (いっさくや) - đêm hôm kia,一昨年 (いっさくねん) - năm kia,昨朝 (さくちょう) - sáng hôm qua,"昨今 (さくこん) - dạo này, gần đây",昨春 (さくしゅん) - mùa xuân năm ngoái
+10,遅,チ,"TRÌ, chậm","夜遅く (よおそく) - đêm muộn, khuya",遅刻する (ちこくする) - sự chậm trễ,"遅くとも (おそくとも) - trễ nhất là, muộn nh...","遅い (おそい) - chậm, trễ, muộn","遅滞 (ちたい) - sự trì trệ, chậm trễ"
+10,居,キョ,"CƯ, cư trú","芝居 (しばい) - kịch, trò hề, kịch nghệ","別居 (べっきょ) - sống riêng, ly thân",新居 (しんきょ) - nhà mới,転居 (てんきょ) - chuyển chỗ ở,"居心地 (いごこち) - cảm giác thoải mái, dễ..."
+10,論,ロン,"LUẬN, nghị luận",水かけ論 (みずかけろん) - 1. lý lẽ vô tận,"論説 (ろんせつ) - bài xã luận, luận thuyết","論理 (ろんり) - logic, lập luận","論文 (ろんぶん) - luận văn, bài báo khoa học","論議 (ろんぎ) - bàn luận, thảo luận"
+10,官,カン,"QUAN, quan chức","官僚 (かんりょう) - quan liêu, công chức",指揮官 (しきかん) - người chỉ huy,"官能 (かんのう) - giác quan, gợi dục",外交官 (がいこうかん) - nhà ngoại giao,試験官 (しけんかん) - giám khảo
+10,雑,ザツ,"TẠP, tạp","混雑 (こんざつ) - đông đúc, tắc nghẽn",雑草 (ざっそう) - cỏ dại,複雑 (ふくざつ) - phức tạp,"大雑把 (おおざっぱ) - qua loa, đại khái",雑誌 (ざっし) - tạp chí
+10,増,ゾウ,"TĂNG, tăng","増殖 (ぞうしょく) - nhân giống, sinh sôi","増し (まし) - hơn, thêm, tốt hơn",増収 (ぞうしゅう) - tăng thu nhập/doanh thu,"割増し (わりまし) - tiền trả thêm, phụ phí",増産 (ぞうさん) - tăng sản lượng
+10,招,ショウ,"CHIÊU, chiêu","招待状 (しょうたいじょう) - thư mời, thiệp mời",招宴 (しょうえん) - tiệc chiêu đãi,招き返す (まねきかえす) - mời lại,招き (まねき) - sự mời gọi,応招 (おうしょう) - đáp lại lời mời
+10,係,ケイ,"HỆ, hệ thuộc",受付係 (うけつけがかり) - nhân viên tiếp tân,"案内係 (あんないがかり) - người hướng dẫn, nh...","関係 (かんけい) - mối quan hệ, liên quan",係留 (けいりゅう) - neo đậu (tàu thuyền),進行係 (しんこうがかり) - người điều hành ch...
+10,困,コン,"KHỐN, khốn","困らせる (こまらせる) - làm khó, gây rắc rối",困り顔 (こまりがお) - khuôn mặt bối rối,"困る (こまる) - khó khăn, lúng túng","困難 (こんなん) - khó khăn, gian khổ",困りもの (こまりもの) - người/vật gây rắc r...
+10,感,カン,"CẢM, cảm xúc",実感 (じっかん) - cảm giác thực sự,感度 (かんど) - độ nhạy,"予感 (よかん) - linh tính, điềm báo",感動 (かんどう) - cảm động,"鈍感 (どんかん) - vô tâm, chậm chạp"
+10,欠,ケツ,"KHIẾM, khiếm khuy...","欠落 (けつらく) - sự rơi mất, thiếu sót",欠乏 (けつぼう) - sự thiếu thốn,欠け目 (かけめ) - trọng lượng thiếu,欠礼 (けつれい) - thất lễ,"欠く (かく) - thiếu, không có"
+11,情,ジョウ,"TÌNH, tình cảm","情けない (なさけない) - thảm hại, đáng trách","情景 (じょうけい) - quang cảnh, cảnh tượng",友情 (ゆうじょう) - tình bạn,愛情 (あいじょう) - tình yêu thương,"心情 (しんじょう) - tâm tư, tình cảm nội tâm"
+11,更,コウ,"CANH, canh","更に (さらに) - hơn nữa, thêm vào đó","更生 (こうせい) - hoàn lương, cải tạo, tái s...",夜更かし (よふかし) - việc thức khuya,更ける (ふける) - (đêm) về khuya,夜更け (よふけ) - đêm khuya
+11,刻,コク,"KHẮC, khắc","切り刻む (きりきざむ) - băm vằn, thái nhỏ",定刻 (ていこく) - thời gian đã định,即刻 (そっこく) - ngay lập tức,刻一刻 (こくいっこく) - từng giây từng phút,心に刻む (こころにきざむ) - khắc ghi vào tâm...
+11,投,トウ,"ĐẦU, ném",投機:き (とうき:さ) - đầu cơ,投稿する (とうこうする) - sự đóng góp; sự tr...,"投下:か (とうか:か) - ném xuống, thả xuống,...","投げ出す (なげだす) - ném ra, từ bỏ giữa chừ...",投げ売り (なげうり) - bán tống bán tháo
+11,示,ジ,"THỊ, chỉ","明示 (めいじ) - làm rõ, chỉ rõ",例示 (れいじ) - ví dụ minh họa,"掲示 (けいじ) - thông báo, niêm yết","指示 (しじ) - chỉ thị, hướng dẫn","示談 (じだん) - hòa giải, dàn xếp"
+11,賛,サン,"TÁN, tán thành","協賛 (きょうさん) - hiệp lực, tài trợ","称賛 (しょうさん) - ca ngợi, tán thưởng",賛同者 (さんどうしゃ) - người tán đồng,賛美歌 (さんびか) - bài thánh ca,絶賛 (ぜっさん) - khen ngợi hết lời
+11,変,ヘン,"BIẾN, biến đổi",心変わり (こころがわり) - thay lòng đổi dạ,"変質 (へんしつ) - biến chất, hư hỏng","変更 (へんこう) - sự thay đổi, sửa đổi","大変 (たいへん) - vất vả, nghiêm trọng, rất",変人 (へんじん) - người lập dị
+11,抱,ホウ,"BÃO, ôm",抱合 (ほうごう) - sự kết hợp,抱腹 (ほうふく) - ôm bụng (cười),"辛抱強い (しんぼうづよい) - kiên trì, nhẫn nạ...","抱く (だく) - ôm, bế","抱負 (ほうふ) - hoài bão, khát vọng"
+11,打,ダ,"ĐẢ, đánh","強打 (きょうだ) - cú đánh mạnh, đòn giáng m...","連打 (れんだ) - đánh liên tiếp, nhấn liên h...",打率 (だりつ) - tỷ lệ đánh bóng thành công,"打ち出す (うちだす) - đưa ra, đề xuất, in ra",打楽器 (だがっき) - nhạc cụ bộ gõ
+11,犯,ハン,"PHẠM, phạm tội",再犯 (さいはん) - tái phạm,"現行犯 (げんこうはん) - bắt quả tang, phạm t...",防犯 (ぼうはん) - phòng chống tội phạm,"犯罪 (はんざい) - tội phạm, hành vi phạm tội","侵犯 (しんぱん) - xâm phạm, vi phạm chủ quy..."
+11,恐,キョウ,"KHỦNG, khủng","恐れ入る (おそれいる) - xin lỗi, xin mạn phé...","恐れ多い (おそれおおい) - biết ơn, không dám...","恐怖 (きょうふ) - sợ hãi, kinh hãi","恐ろしさ (おそろしさ) - sự kinh khủng, sự đá...",恐妻家 (きょうさいか) - người chồng sợ vợ
+11,直,チョク,"TRỰC, thẳng",直径 (ちょっけい) - đường kính,"出直す (でなおす) - đến lại, làm lại từ đầu","直る (なおる) - được sửa, hồi phục","見直す (みなおす) - xem lại, đánh giá lại","直す (なおす) - sửa chữa, chỉnh lại"
+11,両,リョウ,"LƯỠNG, hai bên",両親 (りょうしん) - bố mẹ,両肩 (りょうかた) - cả hai vai,両国 (りょうこく) - hai nước,両方 (りょうほう) - cả hai,両替 (りょうがえ) - đổi tiền
+11,息,ソク,"TỨC, hơi thở",溜め息 (ためいき) - tiếng thở dài,息を吸う (いきをすう) - hít vào,"息が合う (いきがあう) - ăn ý, đồng điệu",窒息 (ちっそく) - ngạt thở,息を吐く (いきをはく) - thở ra
+11,式,シキ,"THỨC, nghi thức",洋式 (ようしき) - kiểu Tây,書式 (しょしき) - định dạng văn bản,形式 (けいしき) - hình thức,卒業式 (そつぎょうしき) - lễ tốt nghiệp,"方式 (ほうしき) - phương thức, cách thức"
+11,遠,エン,"VIỄN, xa",遠距離 (えんきょり) - khoảng cách xa,"遠く (とおく) - nơi xa, phía xa",遠目 (とおめ) - nhìn từ xa,"遠方 (えんぽう) - phương xa, vùng xa",遠い (とおい) - xa
+11,戻,レイ,"LỆ, trở lại","突き戻す (つきもどす) - đẩy trả lại, từ chối...",送り戻す (おくりもどす) - gửi trả lại,"取り戻す (とりもどす) - lấy lại, khôi phục","逆戻り (さかもどり) - sự quay ngược lại, tái...",買い戻す (かいもどす) - mua lại
+11,確,カク,"XÁC, xác thực",正確 (せいかく) - chính xác,"的確 (てきかく) - đích xác, đúng đắn",確率 (かくりつ) - xác suất,"確固たる (かっこたる) - vững chắc, kiên định","不確か (ふたしか) - không chắc chắn, không..."
+12,果,カ,"QUẢ, quả","果たして (はたして) - quả nhiên, thực sự là","果実 (かじつ) - quả, trái cây","果敢 (かかん) - quả cảm, quyết đoán","果て (はて) - sau cùng, tận cùng",結果 (けっか) - kết quả
+12,願,ガン,"NGUYỆN, nguyện","懇願 (こんがん) - khẩn cầu, van xin",悲願 (ひがん) - ước nguyện ấp ủ bấy lâu,"志願 (しがん) - nguyện vọng, tình nguyện",満願 (まんがん) - hoàn thành thời hạn cầu n...,"お願い (おねがい) - lời nhờ vả, xin vui lòng"
+12,容,ヨウ,"DUNG, dung chứa","受容 (じゅよう) - tiếp nhận, chấp nhận","美容院 (びよういん) - thẩm mỹ viện, tiệm làm...","容器 (ようき) - đồ đựng, bình chứa","容認 (ようにん) - công nhận, thừa nhận, cho...","変容 (へんよう) - biến đổi diện mạo, thay đ..."
+12,絵,カイ,"HỘI, bức vẽ","絵図 (えず) - bản vẽ, sơ đồ",油絵 (あぶらえ) - tranh sơn dầu,絵葉書 (えはがき) - bưu thiếp ảnh,絵看板 (えかんばん) - biển quảng cáo có hình,絵解き (えとき) - giải thích bằng tranh
+12,必,ヒツ,"TẤT, ắt",必要 (ひつよう) - cần thiết,必要性 (ひつようせい) - tính cần thiết,必勝 (ひっしょう) - quyết thắng,"必死 (ひっし) - quyết tâm, liều mạng",必修科目 (ひっしゅうかもく) - môn học bắt buộc
+12,越,エツ,"VIỆT, vượt qua",引っ越し (ひっこし) - việc chuyển nhà,"越える (こえる) - vượt qua, trượt khỏi","追い越す (おいこす) - vượt qua, chạy vượt l...",越権 (えっけん) - vượt quá thẩm quyền,"見越す (みこす) - nhìn xa trông rộng, dự đo..."
+12,欲,ヨク,"DỤC, dục vọng","貪欲 (どんよく) - tham lam, hám lợi",権力欲 (けんりょくよく) - ham muốn quyền lực,"欲求 (よっきゅう) - nhu cầu, khao khát",強欲 (ごうよく) - tham lam vô độ,"欲しい (ほしい) - muốn, khao khát"
+12,演,エン,"DIỄN, diễn","講演 (こうえん) - bài diễn thuyết, bài nói...","演者 (えんじゃ) - người biểu diễn, diễn viên","実演 (じつえん) - biểu diễn thực tế, minh h...","出演 (しゅつえん) - xuất hiện biểu diễn, tha...",演奏 (えんそう) - trình diễn âm nhạc
+12,歳,サイ,"TUẾ, tuổi",歳出 (さいしゅつ) - chi tiêu hàng năm (ngân...,十歳 (じゅっさい) - 10 tuổi,"歳月 (さいげつ) - năm tháng, thời gian",同歳 (どうさい) - cùng tuổi,百歳 (ひゃくさい) - 100 tuổi
+12,痛,ツウ,"THỐNG, đau",腹痛 (ふくつう) - đau bụng,鎮痛剤 (ちんつうざい) - thuốc giảm đau,痛い (いたい) - đau,歯痛 (しつう) - đau răng,"苦痛 (くつう) - đau khổ, khổ sở"
+12,争,ソウ,"TRANH, tranh chấp",争い事 (あらそいごと) - việc tranh chấp,"争う (あらそう) - tranh giành, cãi nhau",競争心 (きょうそうしん) - lòng cạnh tranh,争い合う (あらそいあう) - tranh giành lẫn nh...,論争 (ろんそう) - tranh luận
+12,笑,ショウ,"TIẾU, cười",照れ笑い (てれわらい) - cười ngượng ngùng,泣き笑い (なきわらい) - vừa khóc vừa cười,微笑む (ほほえむ) - mỉm cười,笑い声 (わらいごえ) - tiếng cười,"嘲笑 (ちょうしょう) - cười nhạo, chế giễu"
+12,互,ゴ,"HỖ, hỗ",交互通行 (こうごつうこう) - lưu thông luân p...,互信 (ごしん) - tin tưởng lẫn nhau,相互作用 (そうごさよう) - tương tác,互角 (ごかく) - ngang tài ngang sức,互いに (たがいに) - lẫn nhau
+12,談,ダン,"ĐÀM, đàm luận","談判 (だんぱん) - đàm phán, thương lượng gi...","冗談 (じょうだん) - trò đùa, lời nói đùa","放談 (ほうだん) - nói chuyện tự do, nói tho...","談笑 (だんしょう) - nói cười vui vẻ, trò chu...","和談 (わだん) - hòa đàm, đàm phán hòa bình"
+12,束,ソク,"THÚC, bó","結束 (けっそく) - đoàn kết, thắt chặt","検束 (けんそく) - giam giữ, thẩm vấn","装束 (しょうぞく) - trang phục, y phục",束ね髪 (たばねがみ) - tóc buộc,一束 (ひとたば) - một bó
+12,能,ノウ,"NĂNG, khả năng","無能 (むのう) - không có năng lực, bất tài","能力 (のうりょく) - năng lực, khả năng",才能 (さいのう) - tài năng,"知能 (ちのう) - trí thông minh, trí tuệ",堪能な (たんのうな) - tài giỏi; khéo tay
+12,似,ジ,"TỰ, giống",空似 (そらに) - sự giống nhau tình cờ (khôn...,"真似る (まねる) - bắt chước, bắt chước theo","疑似 (ぎじ) - giả định, mô phỏng, giả","似通う (にかよう) - tương tự nhau, na ná nh...","類似 (るいじ) - tương tự, giống nhau"
+12,位,イ,"VỊ, vị trí","順位 (じゅんい) - thứ tự, thứ hạng","単位 (たんい) - đơn vị, tín chỉ","地位 (ちい) - địa vị, vị trí xã hội","位取り (くらいどり) - cách đặt dấu phẩy, vị...","下位 (かい) - vị trí thấp, tốp dưới"
+13,列,レツ,"LIỆT, hàng","系列 (けいれつ) - chuỗi, tập đoàn liên kết,...",列島 (れっとう) - quần đảo,"列なる (つらなる) - kéo dài thành dãy, chạy...",列挙 (れっきょ) - sự liệt kê,陳列 (ちんれつ) - sự trưng bày
+13,置,チ,"TRÍ, đặt","置く (おく) - đặt, để","配置 (はいち) - bố trí, sắp xếp","装置 (そうち) - thiết bị, dụng cụ","処置 (しょち) - xử trí, điều trị",置き時計 (おきどけい) - đồng hồ để bàn
+13,探,タン,"THAM, tìm kiếm","探求 (たんきゅう) - tìm kiếm, theo đuổi",探偵 (たんてい) - thám tử,"探し回る (さがしまわる) - tìm quanh, tìm khắ...","探索 (たんさく) - tìm kiếm, điều tra","手探り (てさぐり) - dò dẫm, mò mẫm"
+13,流,リュウ,"LƯU, dòng chảy",流れこむ (ながれこむ) - chảy vào,交流 (こうりゅう) - giao lưu,気流 (きりゅう) - dòng khí,電流 (でんりゅう) - dòng điện,"一流 (いちりゅう) - hạng nhất, hàng đầu"
+13,格,カク,"CÁCH, cách thức","格上 (かくじょう) - hạng trên, cấp trên",性格 (せいかく) - tính cách,格闘技 (かくとうぎ) - võ thuật đối kháng,"格好 (かくこう) - phong cách, diện mạo",格安 (かくやす) - giá rẻ
+13,逃,トウ,"ĐÀO, đào thoát",逃す (のがす) - bỏ lỡ,逃げ道 (にげみち) - đường chạy trốn,現実逃避 (げんじつとうひ) - trốn tránh thực...,敵前逃亡 (てきぜんとうぼう) - đào ngũ trước m...,"逃避 (とうひ) - đào tị, lẩn tránh"
+13,疑,ギ,"NGHI, nghi ngờ","質疑 (しつぎ) - chất vấn, hỏi đáp","疑がい (うたがい) - sự nghi ngờ, hoài nghi","疑問 (ぎもん) - câu hỏi, thắc mắc, nghi vấn","嫌疑 (けんぎ) - hiềm nghi, sự nghi ngờ","疑わしい (うたがわしい) - đáng nghi, khả nghi"
+13,遊,ユウ,"DU, vui chơi","遊戯 (ゆうぎ) - trò chơi, trò giải trí",遊説 (ゆうぜい) - đi vận động bầu cử,"周遊 (しゅうゆう) - chu du, đi du lịch vòng...","遊び心 (あそびごころ) - tinh thần ham chơi,...","浮遊 (ふゆう) - trôi nổi, lơ lửng"
+13,迷,メイ,"MÊ, mê","迷い (まよい) - sự do dự, sự lạc lối",迷彩 (めいさい) - ngụy trang,迷作 (めいさく) - tác phẩm dở tệ (châm biếm),迷答 (めいとう) - câu trả lời ngớ ngẩn,迷い込む (まよいこむ) - lạc vào trong
+13,過,カ,"QUÁ, quá","過半数 (かはんすう) - đa số, quá nửa","過ごす (すごす) - trải qua, dành thời gian","過つ (あやまつ) - mắc lỗi, phạm sai lầm","過ち (あやまち) - lỗi lầm, sai lầm","過ぎ去る (すぎさる) - trôi qua, đi qua"
+13,夢,ム,"MỘNG, mộng","夢幻 (むげん) - mộng ảo, hư ảo",夢物語 (ゆめものがたり) - chuyện viễn vông,"夢中 (むちゅう) - say mê, miệt mài",正夢 (まさゆめ) - giấc mơ thành hiện thực,悪夢 (あくむ) - ác mộng
+13,局,キョク,"CỤC, cục",局地的 (きょくちてき) - mang tính địa phương...,薬局 (やっきょく) - nhà thuốc,"放送局 (ほうそうきょく) - đài truyền hình, đà...","局長 (きょくちょう) - cục trưởng, trưởng đài","破局 (はきょく) - tan vỡ, đổ vỡ (quan hệ)"
+13,君,クン,"QUÂN, quân","忠君 (ちゅうくん) - trung quân, trung thành...","夫君 (ふくん) - phu quân, người chồng (kính...","君子 (くんし) - quân tử, người có đức độ","諸君 (しょくん) - quý vị, các bạn","貴君 (きくん) - ngài, ông (dùng trang trọng..."
+13,放,ホウ,"PHÓNG, phóng","放ち放し (はなちはなし) - để mặc, không dọn...","放棄 (ほうき) - từ bỏ, vứt bỏ","解放 (かいほう) - giải phóng, mở cửa","放火 (ほうか) - phóng hỏa, đốt nhà","放れる (はなれる) - rời xa, tách ra"
+13,常,ジョウ,"THƯỜNG, thường xu...",常温 (じょうおん) - nhiệt độ thường,"日常 (にちじょう) - hàng ngày, thường nhật","通常 (つうじょう) - thông thường, bình thườ...","常備 (じょうび) - dự trữ sẵn, có sẵn","非常 (ひじょう) - khẩn cấp, cực kỳ"
+13,閉,ヘイ,"BẾ, đóng","閉ざす (とざす) - bít kín, đóng kín","密閉 (みっぺい) - kín hơi, niêm phong","閉園 (へいえん) - đóng cửa (công viên, sở th...","閉め切る (しめきる) - đóng chặt, đóng hết c...","閉館 (へいかん) - đóng cửa (thư viện, bảo tà..."
+13,状,ジョウ,"TRẠNG, trạng thái",礼状 (れいじょう) - thư cảm ơn,年賀状 (ねんがじょう) - thiệp chúc mừng năm...,招待状 (しょうたいじょう) - thiệp mời,"惨状 (さんじょう) - thảm trạng, cảnh tượng t...","書状 (しょじょう) - thư từ, văn bản"
+13,緒,ショ,"TỰ, dây","由緒 (ゆいしょ) - lịch sử, dòng dõi",緒戦 (しょせん) - trận đầu,一緒 (いっしょ) - cùng nhau,"緒論 (しょろん) - phần mở đầu, dẫn luận",靴の緒 (くつのお) - dây giày
+14,折,セツ,"CHIẾT, bẻ gập",時折 (ときおり) - thỉnh thoảng,"折り合い (おりあい) - sự thỏa hiệp, dàn xếp",骨折 (こっせつ) - gãy xương,折り紙 (おりがみ) - nghệ thuật xếp giấy,折り畳む (おりたたむ) - gấp lại
+14,球,キュウ,"CẦU, quả bóng","球体 (きゅうたい) - hình cầu, khối cầu",配球 (はいきゅう) - sự chọn chiến thuật ném...,鉄球 (てっきゅう) - quả cầu sắt,野球 (やきゅう) - bóng chày,直球 (ちょっきゅう) - cú ném thẳng (bóng chà...
+14,職,ショク,"CHỨC, chức vụ","就職 (しゅうしょく) - tìm việc, có việc làm",汚職 (おしょく) - tham nhũng,復職 (ふくしょく) - quay lại làm việc,職種 (しょくしゅ) - loại hình công việc,職能 (しょくのう) - năng lực chuyên môn
+14,草,ソウ,"THẢO, cỏ",毒草 (どくそう) - cỏ độc,牧草 (ぼくそう) - cỏ chăn nuôi,"野草 (やそう) - cỏ dại, thảo mộc mọc hoang",草稿 (そうこう) - bản thảo,枯草 (かれくさ) - cỏ khô
+14,与,ヨ,"DỮ, ban cho","関与 (かんよ) - liên quan, tham gia vào",寄与 (きよ) - đóng góp,"贈与 (ぞうよ) - tặng cho, biếu","供与 (きょうよ) - cung cấp, cấp cho",贈与税 (ぞうよぜい) - thuế quà tặng
+14,暮,ボ,"MỘ, mộ (chiều tối)",暮れ方 (くれがた) - lúc chạng vạng,"夕暮れ (ゆうぐれ) - chiều tà, hoàng hôn",お歳暮 (おせいぼ) - quà tặng cuối năm (lịch...,日暮れ (ひぐれ) - lúc mặt trời lặn,"暮らし (くらし) - cuộc sống, sinh kế"
+14,供,キョウ,"CUNG, cung cấp","子供 (こども) - trẻ em, đứa trẻ","供託 (きょうたく) - ký thác, gửi tiền","供出 (きょうしゅつ) - giao nộp, đóng góp","供え物 (そなえもの) - đồ cúng, vật phẩm dâng...","供与 (きょうよ) - cung ứng, cấp cho"
+14,酒,シュ,"TỬU, rượu",地酒 (じざけ) - rượu địa phương,甘酒 (あまざけ) - rượu ngọt amazake,飲酒運転 (いんしゅうんてん) - lái xe khi say...,"酒場 (さかば) - quán rượu, quán bar",やけ酒 (やけざけ) - uống rượu giải sầu
+14,役,ヤク,"DỊCH, chức vụ",役場 (やくば) - trụ sở hành chính xã/thị t...,"重役 (じゅうやく) - giám đốc, thành viên hội...",兵役 (へいえき) - nghĩa vụ quân sự,脇役 (わきやく) - vai phụ,"役に立つ (やくにたつ) - có ích, hữu ích"
+14,悲,ヒ,"BI, buồn","悲鳴 (ひめい) - tiếng thét, tiếng kêu gào",悲しげ (かなしげ) - có vẻ buồn bã,"悲憤 (ひふん) - bi phẫn, đau buồn và phẫn nộ","悲恋 (ひれん) - tình yêu mù quáng, mối tình...","悲喜 (ひき) - vui buồn, hỉ nộ ái ố"
+14,晴,セイ,"TÌNH, trời quang",五月晴れ (さつきばれ) - nắng đẹp đầu hè (thá...,"快晴 (かいせい) - trời cực kỳ đẹp, không mây","晴れる (はれる) - trời nắng, tan (mây/sươn...","晴雨 (せいう) - nắng mưa, bất kể thời tiết","晴れ着 (はれぎ) - lễ phục, quần áo diện"
+14,構,コウ,"CẤU, cấu trúc","構う (かまう) - quan tâm, để ý","構成 (こうせい) - cấu thành, thành phần","構え (かまえ) - tư thế, phong thái","構造 (こうぞう) - cấu tạo, kết cấu","構いなし (かまいなし) - không quan tâm, bất..."
+14,割,カツ,"CÁT, tỷ lệ","割り増し (わりまし) - tiền trả thêm, phụ phí",1割 (いちわり) - 10 phần trăm,"割拠 (かっきょ) - cát cứ, chiếm giữ",割り安 (わりやす) - rẻ tương đối,割り勘 (わりかん) - chia tiền hóa đơn
+14,掛,カイ,"QUẢI, treo","腰掛け (こしかけ) - cái ghế, chỗ ngồi","気掛かり (きがかり) - lo lắng, bận tâm",掛け声 (かけごえ) - tiếng hò reo cổ vũ,掛け算 (かけざん) - phép nhân,"掛かる (かかる) - tốn (thời gian, tiền), tre..."
+14,到,トウ,"ĐÁO, đến nơi",到着順 (とうちゃくじゅん) - thứ tự đến nơi,"不周到 (ふしゅうとう) - không chu đáo, sơ su...",未到 (みとう) - chưa từng đặt chân đến,前人未到 (ぜんじんみとう) - chưa từng có ai l...,到達度 (とうたつど) - mức độ đạt được
+14,費,ヒ,"PHÍ, chi phí",事務費 (じむひ) - chi phí văn phòng,"費やす (ついやす) - dùng, chi tiêu, lãng phí",食費 (しょくひ) - tiền ăn,費用 (ひよう) - chi phí,参加費 (さんかひ) - phí tham gia
+14,付,フ,"PHÓ, gắn",追い付く (おいつく) - đuổi kịp,"受け付け (うけつけ) - quầy lễ tân, tiếp nhận",付近 (ふきん) - vùng lân cận,"付加 (ふか) - thêm vào, cộng thêm",送付 (そうふ) - gửi đi (tài liệu)
+14,寝,シン,"TẨM, ngủ",寝顔 (ねがお) - khuôn mặt lúc ngủ,"寝言 (ねごと) - lời nói mớ, nói hớ",寝台車 (しんだいしゃ) - toa xe giường nằm,就寝 (しゅうしん) - đi ngủ,寝袋 (ねぶくろ) - túi ngủ
+15,暗,アン,"ÁM, tối",暗殺 (あんさつ) - ám sát,"暗黒 (あんこく) - bóng tối, đen tối","真っ暗 (まっくら) - tối om, tối đen như mực","明暗 (めいあん) - sáng tối, vui buồn",暗中模索 (あんちゅうもさく) - tìm đường trong...
+15,由,ユ,"DO, nguyên do",自由化 (じゆうか) - tự do hóa,自由 (じゆう) - tự do,"経由 (けいゆ) - thông qua, quá cảnh","由来 (ゆらい) - nguồn gốc, lai lịch","来由 (らいゆう) - nguồn gốc, lịch sử"
+15,盗,トウ,"ĐẠO, trộm","盗作 (とうさく) - đạo văn, đạo tác phẩm","盗撮 (とうさつ) - quay lén, chụp lén",盗み読み (ぬすみよみ) - đọc trộm,"盗掘 (とうくつ) - khai quật trái phép, đào...","盗用 (とうよう) - sử dụng trái phép, chiếm..."
+15,説,セツ,"THUYẾT, thuyết","説き明す (ときあかす) - giải thích rõ ràng,...","力説 (りきせつ) - nhấn mạnh, khẳng định","異説 (いせつ) - thuyết khác, ý kiến khác",遊説 (ゆうぜつ) - vận động cử tri,"説明 (せつめい) - giải thích, thuyết minh"
+15,吸,キュウ,"HẤP, hít","呼吸 (こきゅう) - hô hấp, hít thở","吸い物 (すいもの) - món canh, súp trong","吸う (すう) - hút, hít",呼吸器 (こきゅうき) - cơ quan hô hấp,"吸い込む (すいこむ) - hít vào, hút vào"
+15,難,ナン,"NAN, khó","難点 (なんてん) - nhược điểm, điểm yếu","難問 (なんもん) - vấn đề hóc búa, câu hỏi kh...","得難い (えがたい) - khó có được, quý giá",信じ難い (しんじがたい) - khó tin,"遭難 (そうなん) - gặp nạn (sông nước, núi...)"
+15,優,ユウ,"ƯU, ưu tú",優等生 (ゆうとうせい) - học sinh ưu tú,男優 (だんゆう) - nam diễn viên,優秀賞 (ゆうしゅうしょう) - giải thưởng ưu tú,"優しさ (やさしさ) - sự hiền lành, lòng tốt","優秀 (ゆうしゅう) - ưu tú, xuất sắc"
+15,陽,ヨウ,"DƯƠNG, dương","朝陽 (あさひ) - nắng sớm, mặt trời mọc",陽なた (ひなた) - nơi có ánh nắng,陽射し (ひざし) - ánh nắng chiếu xuống,"夕陽 (ゆうひ) - mặt trời buổi chiều, hoàng...",陽光 (ようこう) - ánh sáng mặt trời
+15,夫,フ,"PHU, chồng",牧夫 (ぼくふ) - người chăn gia súc,漁夫 (ぎょふ) - ngư dân,"夫人 (ふじん) - phu nhân, bà",情夫 (じょうふ) - nhân tình (nam),潜水夫 (せんすいふ) - thợ lặn
+15,御,ギョ,"NGỰ, ngự",御名前 (おなまえ) - tên (lịch sự),"御馳走 (ごちそう) - chiêu đãi, yến tiệc",御金 (おかね) - tiền bạc,御免 (ごめん) - xin lỗi,"御飯 (ごはん) - cơm, bữa ăn"
+15,収,シュウ,"THU, thu nhập",没収 (ぼっしゅう) - tịch thu,"収益 (しゅうえき) - lợi nhuận, doanh thu",吸収 (きゅうしゅう) - hấp thụ,見収め (みおさめ) - lần cuối nhìn thấy,"収める (おさめる) - thu được, cất giữ, nộp"
+15,歯,シ,"XỈ, răng",歯垢 (しこう) - mảng bám răng,歯医者 (はいしゃ) - nha sĩ,義歯 (ぎし) - răng giả (thuật ngữ y khoa),歯科医 (しかい) - bác sĩ nha khoa,歯車 (はぐるま) - bánh răng
+15,忘,ボウ,"VONG, quên","健忘症 (けんぼうしょう) - chứng hay quên, mất tr...",忘れ物 (わすれもの) - đồ bỏ quên,"忘我 (ぼうが) - quên mình, ngây ngất",ど忘れ (どわすれ) - chợt quên bẵng,忘却 (ぼうきゃく) - sự quên lãng
+15,断,ダン,"ĐOẠN, đoạn tuyệt","横断 (おうだん) - băng qua, đi ngang qua","決断 (けつだん) - quyết định, quyết đoán","判断 (はんだん) - phán đoán, đánh giá","断り (ことわり) - lời từ chối, lời xin lỗi","遮断 (しゃだん) - ngăn chặn, bế tắc"
+15,石,セキ,"THẠCH, đá","小石 (こいし) - đá cuội, sỏi",石油 (せきゆ) - dầu mỏ,石垣 (いしがき) - tường đá,石炭 (せきたん) - than đá,石碑 (せきひ) - bia đá
+15,雪,セツ,"TUYẾT, tuyết",雪だるま (ゆきだるま) - người tuyết,初雪 (はつゆき) - tuyết đầu mùa,雪原 (せつげん) - cánh đồng tuyết,雪景色 (ゆきげしき) - phong cảnh tuyết,小雪 (こゆき) - tuyết rơi nhẹ
+15,吹,スイ,"XUY, thổi",吹雪 (ふぶき) - bão tuyết,"吹鳴 (すいめい) - thổi còi, tiếng còi báo","吹き込む (ふきこむ) - thổi vào, ghi âm",潮吹き (しおふき) - phun nước (cá voi),"吹き出す (ふきだす) - thổi ra, phì cười"
+15,違,イ,"VI, khác","違背 (いはい) - vi phạm, đối nghịch","場違い (ばちがい) - không đúng chỗ, lạc lõng",違算 (いさん) - tính toán sai,違憲 (いけん) - vi hiến,"食い違う (くいちがう) - mâu thuẫn, không kh..."
+16,娘,ジョウ,"NƯƠNG, con gái",小娘 (こむすめ) - cô bé / nhóc con,末娘 (すえむすめ) - con gái út,箱入り娘 (はこいりむすめ) - con gái rượu / ti...,娘盛り (むすめざかり) - thời xuân sắc của co...,どら娘 (どらむすめ) - con gái chơi bời / hư...
+16,消,ショウ,"TIÊU, tiêu",消え去る (きえさる) - biến mất hoàn toàn,消防車 (しょうぼうしゃ) - xe chữa cháy,消しゴム (けしゴム) - cục tẩy,消費者 (しょうひしゃ) - người tiêu dùng,"消極的 (しょうきょくてき) - thụ động, tiêu cực"
+16,神,シン,"THẦN, thần",神宮 (じんぐう) - đền thờ hoàng gia,神経 (しんけい) - dây thần kinh,無神論 (むしんろん) - thuyết vô thần,神棚 (かみだな) - bàn thờ thần,神主 (かんぬし) - chủ tế đền Shinto
+16,誤,ゴ,"NGỘ, sai lầm",誤差 (ごさ) - sai số,誤診 (ごしん) - chẩn đoán sai,"誤字 (ごじ) - chữ viết sai, lỗi đánh máy","誤る (あやまる) - mắc lỗi, sai lầm",誤飲 (ごいん) - nuốt nhầm (dị vật)
+16,洗,セン,"TẨY, rửa","洗礼 (せんれい) - phép rửa, lễ rửa tội","洗練 (せんれん) - tinh tế, trau chuốt, than...",洗顔 (せんがん) - rửa mặt,洗脳 (せんのう) - tẩy,洗濯機 (せんたくき) - máy giặt
+16,番,バン,"PHIÊN, phiên","当番 (とうばん) - trực nhật, đến phiên trực","番外 (ばんがい) - ngoại lệ, nằm ngoài danh...","番組 (ばんぐみ) - chương trình (TV, radio)","番人 (ばんにん) - người canh gác, bảo vệ","交番 (こうばん) - đồn cảnh sát, bốt gác"
+16,慣,カン,"QUÁN, quen",慣用句 (かんようく) - thành ngữ,"慣熟 (かんじゅく) - thành thục, điêu luyện","習慣 (しゅうかん) - thói quen, tập quán",慣性 (かんせい) - quán tính,聞慣れる (ききなれる) - nghe quen tai
+16,規,キ,"QUY, quy chuẩn","不規則 (ふきそく) - không quy tắc, bất thườ...","法規 (ほうき) - pháp quy, luật lệ","規準 (きじゅん) - quy chuẩn, tiêu chuẩn",定規 (じょうぎ) - thước kẻ,"規程 (きてい) - quy trình, quy định"
+16,礼,レイ,"LỄ, lễ nghi",朝礼 (ちょうれい) - buổi họp đầu giờ sáng,"無礼 (ぶれい) - vô lễ, hỗn xược","謝礼 (しゃれい) - tiền thù lao, thù lao cảm...","答礼 (とうれい) - đáp lễ, chào lại",礼状 (れいじょう) - thư cảm ơn
+16,術,ジュツ,"THUẬT, kỹ thuật",忍術 (にんじゅつ) - nhẫn thuật (kỹ năng ninj...,"技術 (ぎじゅつ) - kỹ thuật, công nghệ",手術 (しゅじゅつ) - phẫu thuật,"呪術 (じゅじゅつ) - chú thuật, phù thủy",学術 (がくじゅつ) - học thuật
+16,備,ビ,"BỊ, chuẩn bị","軍備 (ぐんび) - quân bị, vũ trang",防備 (ぼうび) - phòng vệ,準備 (じゅんび) - chuẩn bị,"予備 (よび) - dự bị, dự phòng",装備 (そうび) - trang bị
+16,窓,ソウ,"SONG, cửa sổ",窓外 (そうがい) - bên ngoài cửa sổ,"窓口 (まどぐち) - quầy giao dịch, cửa phục...",丸窓 (まるまど) - cửa sổ tròn,"窓側 (まどがわ) - phía cửa sổ, ghế cạnh cửa...",窓枠 (まどわく) - khung cửa sổ
+16,宅,タク,"TRẠCH, nhà ở",帰宅 (きたく) - về nhà,"私宅 (したく) - nhà riêng, tư gia",住宅地 (じゅうたくち) - 1. địa hạt; khu vực;...,在宅勤務 (ざいたくきんむ) - làm việc tại nhà,"お宅 (おたく) - nhà (của người khác), quý v..."
+16,昔,セキ,"TÍCH, xưa kia","昔年 (せきねん) - những năm trước, năm xưa","昔時 (せきじ) - thời xưa, thuở trước","昔話 (むかしばなし) - chuyện cổ tích, chuyện...",昔々 (むかしむかし) - ngày xửa ngày xưa,今昔 (こんじゃく) - xưa và nay
+16,害,ガイ,"HẠI, hại","災害 (さいがい) - thảm họa, tai nạn",公害 (こうがい) - ô nhiễm,水害 (すいがい) - nạn lụt,"害虫 (がいちゅう) - côn trùng có hại, sâu bệ...","損害 (そんがい) - tổn thất, thiệt hại"
+16,貧,ヒン,"BẦN, nghèo",貧乏 (びんぼう) - nghèo nàn,赤貧 (せきひん) - nghèo rớt mồng tơi,貧者 (ひんじゃ) - người nghèo,"貧弱 (ひんじゃく) - gầy yếu, nghèo nàn","貧乏性 (びんぼうしょう) - tính bần tiện, khôn..."
+16,怒,ド,"NỘ, giận dữ","怒鳴る (どなる) - gào thét, quát mắng","怒り肩 (いかりがた) - vai ngang, vai vuông","怒り狂う (いかりくるう) - điên tiết, nổi khù...",喜怒哀楽 (きどあいらく) - hỉ nộ ái ố (các cun...,怒らせる (おこらせる) - làm cho ai đó giận
+16,配,ハイ,"PHỐI, phân phối","配布 (はいふ) - phân phát (tờ rơi, tài liệu)","配置 (はいち) - bố trí, sắp đặt","気配り (きくばり) - sự chu đáo, sự quan tâm","分配 (ぶんぱい) - phân chia, phân phối",心配 (しんぱい) - lo lắng
+17,泳,エイ,"VỊNH, bơi lội",泳ぎ (およぎ) - việc bơi lội,背泳ぎ (せおよぎ) - bơi ngửa,泳ぐ (およぐ) - bơi,泳ぎ着く (およぎつく) - bơi đến nơi,水泳部 (すいえいぶ) - câu lạc bộ bơi lội
+17,警,ケイ,"CẢNH, cảnh báo",警棒 (けいぼう) - dùi cui cảnh sát,警備員 (けいびいん) - nhân viên bảo vệ,婦警 (ふけい) - nữ cảnh sát,"警報 (けいほう) - chuông báo động, cảnh báo",警察 (けいさつ) - cảnh sát
+17,祖,ソ,"TỔ, tổ tiên","鼻祖 (びそ) - ông tổ, người khởi xướng",祖国 (そこく) - tổ quốc,祖述 (そじゅつ) - kế thừa và phát huy (học t...,祖霊 (それい) - hương hồn tổ tiên,曾祖母 (そうそぼ) - cụ bà
+17,育,イク,"DỤC, giáo dục","育てる (そだてる) - nuôi dưỡng, dạy dỗ",保育士 (ほいくし) - giáo viên mầm non,教育者 (きょういくしゃ) - nhà giáo dục,知育 (ちいく) - giáo dục phát triển trí tuệ,食育 (しょくいく) - giáo dục về ăn uống lành...
+17,席,セキ,"TỊCH, chỗ ngồi","同席 (どうせき) - ngồi cùng chỗ, dự cùng","満席 (まんせき) - kín chỗ, hết chỗ","自由席 (じゆうせき) - ghế tự do, không đặt t...",優先席 (ゆうせんせき) - ghế ưu tiên,欠席 (けっせき) - sự vắng mặt
+17,杯,ハイ,"BÔI, chén","何杯 (なんばい) - mấy ly, mấy chén",大杯 (だいはい) - cúp lớn,一杯の水 (いっぱいのみず) - một ly nước,杯台 (さかずきだい) - khay đựng chén rượu,"三杯 (さんばい) - ba ly, ba chén"
+17,疲,ヒ,"BÌ, mệt mỏi",疲労度 (ひろうど) - mức độ mệt mỏi,慢性疲労 (まんせいひろう) - mệt mỏi mãn tính,疲労困憊 (ひろうこんぱい) - kiệt sức hoàn to...,気疲れ (きづかれ) - mệt mỏi tinh thần,"疲弊 (ひへい) - kiệt quệ, suy yếu"
+17,訪,ホウ,"PHỎNG, thăm viếng","訪問 (ほうもん) - thăm hỏi, ghé thăm",訪客 (ほうきゃく) - khách đến thăm,訪中 (ほうちゅう) - thăm Trung Quốc,訪日 (ほうにち) - thăm Nhật Bản,"訪れる (おとずれる) - ghé thăm, tới (thời gi..."
+17,乗,ジョウ,"THỪA, lên xe",二乗 (にじょう) - bình phương,乗り降り (のりおり) - việc lên xuống xe,乗客 (じょうきゃく) - hành khách,乗用車 (じょうようしゃ) - xe ô tô con,搭乗 (とうじょう) - lên máy bay
+17,皆,カイ,"GIAI, tất cả",皆既 (かいき) - toàn phần (nhật/nguyệt thự...,皆様 (みなさま) - mọi người (lịch sự),免許皆伝 (めんきょかいでん) - bằng chứng nhận...,皆既日食 (かいきにっしょく) - nhật thực toàn...,皆々 (みなみな) - tất cả mọi người
+17,残,ザン,"TÀN, tàn","残り物 (のこりもの) - thức ăn thừa, đồ thừa","残余 (ざんよ) - phần còn lại, phần dư",残り (のこり) - phần còn lại,残業 (ざんぎょう) - làm thêm giờ,"残骸 (ざんがい) - tàn tích, mảnh vỡ"
+17,鳴,メイ,"MINH, hót","鳴らす (ならす) - làm cho kêu, bấm (chuông)",鳴き声 (なきごえ) - tiếng kêu (động vật),"鳴く (なく) - hót, kêu (động vật)",吹鳴 (すいめい) - thổi còi,"鳴子 (なるこ) - cái lục lạc, bù nhìn phát t..."
+17,想,ソウ,"TƯỞNG, tư tưởng",追想 (ついそう) - hồi ức,理想 (りそう) - lý tưởng,"想う (おもう) - nghĩ về, nhớ về (có cảm xúc)",思想 (しそう) - tư tưởng,瞑想 (めいそう) - thiền định
+17,腹,フク,"PHÚC, bụng",腹痛 (ふくつう) - đau bụng,"太っ腹 (ふとっぱら) - hào phóng, rộng lượng","腹案 (ふくあん) - kế hoạch thầm kín, dự định...","腹黒い (はらぐろい) - nham hiểm, lòng dạ đen...",お腹 (おなか) - bụng (cách nói lịch sự)
+17,声,セイ,"THANH, giọng",声優 (せいゆう) - diễn viên lồng tiếng,話し声 (はなしごえ) - tiếng nói chuyện,"声援 (せいえん) - lời cổ vũ, ủng hộ","美声 (びせい) - giọng hát hay, giọng đẹp",泣き声 (なきごえ) - tiếng khóc
+17,煙,エン,"YÊN, khói",煙幕 (えんまく) - màn khói,白煙 (はくえん) - khói trắng,湯煙 (ゆけむり) - hơi nước (suối nước nóng),禁煙 (きんえん) - cấm hút thuốc,"煙霧 (えんむ) - sương khói, khói mù"
+17,念,ネン,"NIỆM, niệm","記念 (きねん) - kỷ niệm, sự tưởng nhớ","残念 (ざんねん) - đáng tiếc, thất vọng",念のため (ねんのため) - để cho chắc chắn,"信念 (しんねん) - lòng tin, đức tin","断念 (だんねん) - từ bỏ, bỏ cuộc"
+17,眠,ミン,"MIÊN, ngủ",睡眠 (すいみん) - giấc ngủ,就眠 (しゅうみん) - đi ngủ,不眠症 (ふみんしょう) - chứng mất ngủ,居眠り (いねむり) - ngủ gật,"仮眠 (かみん) - chợp mắt, ngủ tạm"
+18,助,ジョ,"TRỢ, giúp đỡ","自助 (じじょ) - tự lực, tự giúp mình",公助 (こうじょ) - hỗ trợ công cộng (từ chí...,助け合う (たすけあう) - giúp đỡ lẫn nhau,"援助 (えんじょ) - viện trợ, hỗ trợ","助長 (じょちょう) - thúc đẩy, làm trầm trọng th..."
+18,怖,フ,"PHỐ, sợ hãi","怖ごわ (こわごわ) - rụt rè, e dè, sợ sệt",恐怖映画 (きょうふえいが) - phim kinh dị,"怖さ (こわさ) - độ đáng sợ, sự sợ hãi","怖もて (こわもて) - vẻ mặt đáng sợ, người c...",恐怖政治 (きょうふせいじ) - chính trị khủng...
+18,労,ロウ,"LAO, lao động","労務 (ろうむ) - công tác lao động, nhân sự","疲労 (ひろう) - mệt mỏi, kiệt sức","心労 (しんろう) - lo lắng, lao tâm","徒労 (とろう) - uổng công, vô ích",過労 (かろう) - làm việc quá sức
+18,耳,ジ,"NHĨ, tai","耳慣れる (みみなれる) - quen tai, nghe quen","福耳 (ふくみみ) - tai Phật, dái tai to (tướn...","耳鳴り (みみなり) - ù tai, tiếng chuông re...",耳鳴 (じめい) - chứng ù tai (thuật ngữ y họ...,"早耳 (はやみみ) - thính tai, nhanh tin"
+18,例,レイ,"LỆ, ví dụ","例え (たとえ) - ví dụ, sự ẩn dụ",例文 (れいぶん) - câu ví dụ,用例 (ようれい) - ví dụ sử dụng,例えば (たとえば) - ví dụ như,反例 (はんれい) - ví dụ phản bác
+18,頂,チョウ,"ĐỈNH, đỉnh",雲頂 (うんちょう) - đỉnh mây,"極頂 (きょくちょう) - cực điểm, đỉnh cao nhất",頂位 (ちょうい) - vị trí cao nhất,"頂辺 (てっぺん) - đỉnh, chóp (thông tục)","頂点 (ちょうてん) - đỉnh điểm, điểm cao nhất"
+18,然,ゼン,"NHIÊN, như thế",全然 (ぜんぜん) - hoàn toàn (không),"当然 (とうぜん) - đương nhiên, dĩ nhiên","依然 (いぜん) - vẫn như cũ, như trước","然る (さる) - nào đó, thích hợp","偶然 (ぐうぜん) - ngẫu nhiên, tình cờ"
+18,箱,ソウ,"TƯƠNG, hộp",下駄箱 (げたばこ) - tủ giày,空き箱 (あきばこ) - hộp rỗng,箱詰め (はこづめ) - đóng hộp,道具箱 (どうぐばこ) - hộp dụng cụ,薬箱 (くすりばこ) - hộp thuốc
+18,晩,バン,"VÃN, chiều tối",毎晩 (まいばん) - mỗi tối,晩冬 (ばんとう) - cuối đông,先晩 (せんばん) - đêm nọ,昨晩 (さくばん) - tối qua,晩成 (ばんせい) - thành công muộn
+18,限,ゲン,"HẠN, giới hạn",最大限 (さいだいげん) - mức tối đa,に限らず (にかぎらず) - không chỉ giới hạn ở,"限る (かぎる) - giới hạn, hạn chế","限定 (げんてい) - giới hạn, định mức",上限 (じょうげん) - giới hạn trên
+18,寒,カン,"HÀN, lạnh giá","肌寒い (はだざむい) - se lạnh, lạnh lẽo","寒冷 (かんれい) - lạnh lẽo, rét mướt",寒帯 (かんたい) - hàn đới,寒い (さむい) - lạnh (thời tiết),寒中 (かんちゅう) - giữa mùa đông
+18,追,ツイ,"TRUY, đuổi","追跡 (ついせき) - truy vết, theo dấu","追い出す (おいだす) - đuổi ra, xua đuổi","追随 (ついずい) - đi theo, hùa theo",追伸 (ついしん) - tái bút (P.S.),"追加 (ついか) - thêm vào, bổ sung"
+18,商,ショウ,"THƯƠNG, buôn bán","商標 (しょうひょう) - nhãn hiệu, thương hiệu",卸商 (おろししょう) - người bán sỉ,"商業 (しょうぎょう) - thương mại, thương ngh...","商法 (しょうほう) - luật thương mại, cách bu...",商才 (しょうさい) - tài kinh doanh
+18,髪,ハツ,"PHÁT, tóc",髪型 (かみがた) - kiểu tóc,金髪 (きんぱつ) - tóc vàng,白髪 (しらが) - tóc bạc,黒髪 (くろかみ) - tóc đen,髪の毛 (かみのけ) - sợi tóc
+18,忙,ボウ,"MANG, bận rộn",公忙 (こうぼう) - bận việc công,忙しい (いそがしい) - bận rộn,忙しい時 (いそがしいとき) - khi bận rộn,忙中 (ぼうちゅう) - trong lúc bận rộn,"繁忙期 (はんぼうき) - mùa cao điểm, thời kỳ..."
+18,葉,ヨウ,"DIỆP, lá cây",葉書 (はがき) - bưu thiếp,枯れ葉 (かれは) - lá khô,落葉 (らくよう) - sự rụng lá,針葉樹 (しんようじゅ) - cây lá kim,広葉樹 (こうようじゅ) - cây lá rộng
+18,伝,デン,"TRUYỀN, truyền","伝わる (つたわる) - được truyền đi, lan tru...",外伝 (がいでん) - ngoại truyện,伝う (つたう) - đi dọc theo,"伝言 (でんごん) - lời nhắn, tin nhắn","宣伝 (せんでん) - tuyên truyền, quảng cáo"
+18,才,サイ,"TÀI, tài năng","弁才 (べんさい) - tài ăn nói, khéo ăn nói","英才 (えいさい) - anh tài, người giỏi xuất...","鈍才 (どんさい) - người chậm hiểu, kém tài","多才 (たさい) - đa tài, nhiều tài năng","才能 (さいのう) - tài năng, năng khiếu"
+19,働,ドウ,"ĐỘNG, làm việc",労働者 (ろうどうしゃ) - người lao động,重労働 (じゅうろうどう) - lao động nặng nhọc,"働き (はたらき) - công việc, chức năng",労働 (ろうどう) - lao động,労働力 (ろうどうりょく) - lực lượng lao động
+19,靴,カ,"NGOA, giày",靴紐 (くつひも) - dây giày,運動靴 (うんどうぐつ) - giày thể thao,"洋靴 (ようか) - giày tây, giày kiểu phương...",靴音 (くつおと) - tiếng bước giày,安全靴 (あんぜんぐつ) - giày bảo hộ
+19,形,ケイ,"HÌNH, hình dạng",四角形 (しかくけい) - hình tứ giác,"形勢 (けいせい) - tình thế, cục diện","図形 (ずけい) - hình vẽ, hình học",円形 (えんけい) - hình tròn,"整形 (せいけい) - chỉnh hình, phẫu thuật th..."
+19,恥,チ,"SỈ, xấu hổ","羞恥 (しゅうち) - sự xấu hổ, ngượng ngùng",恥知らず (はじしらず) - kẻ không biết xấu hổ,"恥をかく (はじをかく) - làm nhục, mất mặt",恥じる (はじいる) - cảm thấy xấu hổ,"破廉恥 (はれんち) - vô liêm sỉ, trơ trẽn"
+19,偶,グウ,"NGẪU, ngẫu nhiên",偶数 (ぐうすう) - số chẵn,対偶 (たいぐう) - đối ngẫu (trong logic),配偶者 (はいぐうしゃ) - người phối ngẫu (vợ...,"木偶の坊 (でくのぼう) - bù nhìn, người vô dụ...",偶像崇拝 (ぐうぞうすうはい) - sùng bái thần t...
+19,景,ケイ,"CẢNH, cảnh",実景 (じっけい) - cảnh thực,"不景気 (ふけいき) - kinh tế suy thoái, ế ẩm","景品 (けいひん) - quà tặng kèm, phần thưởng",叙景 (じょけい) - tả cảnh,"絶景 (ぜっけい) - tuyệt cảnh, cảnh đẹp tuyệ..."
+19,偉,イ,"VĨ, vĩ đại",偉才 (いさい) - tài năng vĩ đại,"偉そう (えらそう) - kiêu ngạo, ra vẻ ta đây",偉績 (いせき) - thành tích vĩ đại,"偉丈夫 (いじょうふ) - bậc đại trượng phu, ng...",偉観 (いかん) - cảnh tượng hùng vĩ
+19,落,ラク,"LẠC, rơi","落第 (らくだい) - thi trượt, ở lại lớp","落とし穴 (おとしあな) - cạm bẫy, hố bẫy","墜落 (ついらく) - rơi từ trên cao (máy bay,...",落ち葉 (おちば) - lá rụng,"陥落 (かんらく) - sự thất thủ, sụp đổ"
+19,好,コウ,"HẢO, thích",好奇心 (こうきしん) - tính hiếu kỳ,"物好き (ものずき) - hiếu kỳ, lạ đời",大好き (だいすき) - rất thích,好き嫌い (すききらい) - sự yêu ghét,好物 (こうぶつ) - món ăn yêu thích
+19,猫,ビョウ,"MIÊU, mèo",猫科 (びょうか) - họ mèo (động vật học),愛猫家 (あいびょうか) - người yêu mèo,黒猫 (くろねこ) - mèo đen,泥棒猫 (どろぼうねこ) - mèo ăn vụng,猫耳 (ねこみみ) - tai mèo
+19,幾,キ,"KỶ, bao nhiêu",幾夜 (いくよ) - nhiều đêm,幾つも (いくつも) - rất nhiều (cái),"幾年 (いくねん) - bao nhiêu năm, nhiều năm","幾重にも (いくえにも) - nhiều lớp, chồng ch...","幾分 (いくぶん) - một phần, hơi hơi"
+19,退,タイ,"THOÁI, thoái lui",衰退 (すいたい) - suy thoái,退路 (たいろ) - đường lui,"立ち退く (たちのく) - rời khỏi, di tản",撃退 (げきたい) - đánh lui,"退く (しりぞく) - lui bước, rút lui"
+19,頭,トウ,"ĐẦU, đầu",頭痛 (ずつう) - đau đầu,頭の回転 (あたまのかいてん) - sự nhanh nhạy c...,頭数 (あたまかず) - số lượng người/vật,頭上 (ずじょう) - phía trên đầu,"頭角 (とうかく) - nổi bật, xuất chúng"
+19,負,フ,"PHỤ, thua","負け (まけ) - trận thua, sự thất bại","正負 (せいふ) - dương và âm, cộng và trừ","負け戦 (まけいくさ) - trận thua, cuộc chiến...","抱負 (ほうふ) - hoài bão, khát vọng","負債 (ふさい) - khoản nợ, nợ nần"
+19,渡,ト,"ĐỘ, qua sông","見渡す (みわたす) - nhìn bao quát, nhìn qua...",手渡す (てわたす) - đưa tận tay,"渡来 (とらい) - du nhập, từ nước ngoài đến","渡し船 (わたしぶね) - con đò, phà","明け渡す (あけわたす) - bàn giao nhà đất, gi..."
+19,失,シツ,"THẤT, mất",失効 (しっこう) - hết hiệu lực,"失礼 (しつれい) - thất lễ, xin lỗi",失神 (しっしん) - ngất xỉu,"失点 (しってん) - mất điểm, thủng lưới","見失う (みうしなう) - mất dấu, lạc mất"
+19,差,サ,"SAI, chênh lệch",時差 (じさ) - chênh lệch múi giờ,偏差値 (へんさち) - giá trị độ lệch,誤差 (ごさ) - sai số,"差し入れ (さしいれ) - món đồ tiếp tế, quà tặ...","差す (さす) - giương (ô), chiếu (nắng)"
+19,末,マツ,"MẠT, cuối",悩んだ末 (なやんだすえ) - sau một hồi trăn t...,"末端 (まったん) - đầu chóp, cấp cơ sở, phần...","末永く (すえながく) - vĩnh viễn, mãi mãi",世紀末 (せいきまつ) - cuối thế kỷ,年の末 (としのすえ) - dịp cuối năm
+20,守,シュ,"THỦ, giữ","守り (まもり) - sự bảo vệ, phòng thủ","守護 (しゅご) - bảo hộ, che chở",留守 (るす) - vắng nhà,"守衛 (しゅえい) - bảo vệ, vệ sĩ",留守番 (るすばん) - trông nhà
+20,若,ジャク,"NHƯỢC, trẻ",若者 (わかもの) - tuổi trẻ,老若男女 (ろうにゃくなんにょ) - già trẻ nam nữ...,"若しくは (もしくは) - hoặc là, hoặc","若々しい (わかわかしい) - trẻ trung, đầy sức s...","若さ (わかさ) - sự trẻ trung, tuổi trẻ"
+20,種,シュ,"CHỦNG, chủng loại",種なし (たねなし) - không hạt,話の種 (はなしのたね) - đề tài câu chuyện,"人種 (じんしゅ) - nhân chủng, sắc tộc","火種 (ひだね) - nguồn lửa, mầm mống (xung đ...",業種 (ぎょうしゅ) - loại hình kinh doanh
+20,美,ビ,"MỸ, đẹp","美貌 (びぼう) - dung mạo đẹp, dung nhan","美徳 (びとく) - mỹ đức, đức tính tốt","賛美 (さんび) - tán mỹ, ca ngợi","美感 (びかん) - mỹ cảm, cảm nhận thẩm mỹ","美術 (びじゅつ) - mỹ thuật, nghệ thuật"
+20,命,メイ,"MỆNH, mệnh","命がけ (いのちがけ) - liều mạng, đánh đổi mạ...","一生懸命 (いっしょうけんめい) - hết sức mình,...","宿命 (しゅくめい) - định mệnh, số kiếp","短命 (たんめい) - ngắn ngủi, đoản mệnh",命拾い (いのちびろい) - thoát chết trong gan...
+20,福,フク,"PHÚC, phúc","福音 (ふくいん) - tin lành, phúc âm","裕福 (ゆうふく) - giàu có, dư dả","福祉 (ふくし) - phúc lợi, an sinh xã hội",福利 (ふくり) - phúc lợi,福引 (ふくびき) - rút thăm may mắn
+20,望,ボウ,"VỌNG, hy vọng","望ましい (のぞましい) - đáng mong đợi, thíc...","望む (のぞむ) - mong muốn, hy vọng","待望 (たいぼう) - sự kỳ vọng, mong đợi từ lâ...",失望 (しつぼう) - thất vọng,"有望 (ゆうぼう) - có triển vọng, đầy hứa hẹn"
+20,非,ヒ,"PHI, phi",非売品 (ひばいひん) - hàng không bán,"非凡 (ひぼん) - phi phàm, xuất chúng",非金属 (ひきんぞく) - phi kim loại,非人道的 (ひじんどうてき) - phi nhân đạo,"非効率 (ひこうりつ) - không hiệu quả, kém nă..."
+20,観,カン,"QUAN, quan điểm",楽観 (らっかん) - lạc quan,"観念 (かんねん) - quan niệm, ý niệm","観る (みる) - xem, ngắm",悲観的な (ひかんてきな) - bi quan,悲観 (ひかん) - bi quan
+20,察,サツ,"SÁT, quan sát","洞察 (どうさつ) - thấu suốt, nhìn thấu",明察 (めいさつ) - sáng suốt,密察 (みっさつ) - điều tra bí mật,診察室 (しんさつしつ) - phòng khám bệnh,"視察 (しさつ) - thị sát, tuần tra"
+20,段,ダン,"ĐOẠN, bậc","中段 (ちゅうだん) - tầng giữa, hàng giữa","多段 (ただん) - nhiều giai đoạn, đa tầng","普段 (ふだん) - thông thường, bình thường","一段と (いちだんと) - hơn hẳn, hơn một bậc","段取り (だんどり) - sắp xếp công việc, lên..."
+20,横,オウ,"HOÀNH, ngang","横長 (よこなが) - dài theo chiều ngang, hìn...",横目 (よこめ) - 1. sự liếc mắt; sự nhìn nga...,"横たわる (よこたわる) - nằm dài, nằm ngửa/n...","横着 (おうちゃく) - lười biếng, trơ tráo",横断歩道 (おうだんほどう) - vạch sang đường...
+20,深,シン,"THÂM, sâu","深酒 (ふかざけ) - uống quá chén, say sưa",深夜 (しんや) - đêm khuya,深謝 (しんしゃ) - tạ lỗi hoặc cảm tạ sâu sắc,"深い (ふかい) - sâu, dày",深刻 (しんこく) - nghiêm trọng
+20,申,シン,"THÂN, trình bày","答申 (とうしん) - báo cáo, trả lời (của hội...","申告 (しんこく) - khai báo, trình báo (thuế....","内申 (ないしん) - báo cáo nội bộ, điểm học b...","申し訳 (もうしわけ) - lời xin lỗi, lời bào c...","申請書 (しんせいしょ) - đơn đăng ký, mẫu đơn..."
+20,様,ヨウ,"DẠNG, dáng vẻ","お嬢様 (おじょうさま) - tiểu thư, con gái (củ...","様式 (ようしき) - hình thức, phong cách","様態 (ようたい) - tình trạng, trạng thái","異様 (いよう) - dị thường, lạ lùng",多様 (たよう) - đa dạng
+20,財,ザイ,"TÀI, tài sản",財宝 (ざいほう) - kho báu,財形 (ざいけい) - hình thành tài sản (tiết...,散財 (さんざい) - tiêu xài hoang phí,文化財 (ぶんかざい) - di sản văn hóa,財政難 (ざいせいなん) - khó khăn tài chính
+20,港,コウ,"CẢNG, cảng",空港 (くうこう) - sân bay,"出港 (しゅっこう) - xuất cảng, rời cảng (tàu...","寄港 (きこう) - ghé vào cảng, tạt vào cảng","臨港 (りんこう) - ven cảng, kề bên cảng",港区 (こうく) - quận Minato / khu vực cảng
+20,識,シキ,"THỨC, nhận thức","知識 (ちしき) - tri thức, kiến thức","無意識 (むいしき) - vô thức, không tự giác","非常識 (ひじょうしき) - vô ý thức, thiếu thư...","常識 (じょうしき) - thường thức, kiến thức p...","識別 (しきべつ) - phân biệt, nhận dạng"
+21,呼,コ,"HÔ, gọi","呼称 (こしょう) - tên gọi, danh xưng",呼ぶ (よぶ) - gọi,"呼び出す (よびだす) - gọi ra, triệu tập",呼び名 (よびな) - tên gọi,"呼吸 (こきゅう) - hô hấp, thở"
+21,達,タツ,"ĐẠT, đạt","到達 (とうたつ) - đi đến, đạt tới","熟達 (じゅくたつ) - thành thục, điêu luyện","達する (たっする) - đạt đến, chạm tới",達成 (たっせい) - đạt được (mục tiêu),友達 (ともだち) - bạn bè
+21,良,リョウ,"LƯƠNG, tốt",良俗 (りょうぞく) - phong tục tốt đẹp,"良縁 (りょうえん) - duyên lành, mối nhân duy...","優良 (ゆうりょう) - ưu tú, tốt",最良 (さいりょう) - tốt nhất,"善良 (ぜんりょう) - lương thiện, tốt bụng"
+21,候,コウ,"HẬU, khí hậu",立候補 (りっこうほ) - tự ứng cử,"居候 (いそうろう) - người ăn bám, người ở nhờ","斥候 (せっこう) - trinh sát, thám thính","時候 (じこう) - mùa màng, thời điểm trong n...","候補者 (こうほしゃ) - người ứng cử, ứng cử v..."
+21,程,テイ,"TRÌNH, mức độ","程度 (ていど) - mức độ, trình độ","身程 (みほど) - thân phận, vị thế bản thân","程々 (ほどほど) - vừa phải, chừng mực","程良い (ほどよい) - vừa vặn, thích hợp","行程 (こうてい) - hành trình, chặng đường"
+21,満,マン,"MÃN, đầy",満開 (まんかい) - nở rộ (hoa),"満たない (みたない) - 1. Nhỏ hơn, phần nhỏ,...","充満 (じゅうまん) - tràn đầy, ngập tràn","満員 (まんいん) - đầy người, đông nghịt",満月 (まんげつ) - trăng tròn
+21,敗,ハイ,"BẠI, thất bại",敗者 (はいしゃ) - người thua cuộc,"大敗 (たいはい) - đại bại, thua đậm","腐敗 (ふはい) - thối rữa, tham nhũng","成敗 (せいばい) - trừng phạt, phân xử",完敗 (かんぱい) - thua hoàn toàn
+21,値,チ,"TRỊ, giá",価値 (かち) - giá trị,"値打ち (ねうち) - giá trị, phẩm giá",安値 (やすね) - giá thấp,最大値 (さいだいち) - giá trị lớn nhất,値下がり (ねさがり) - sự giảm giá
+21,突,トツ,"ĐỘT, đột kích","突入 (とつにゅう) - xông vào, đột nhập","衝突 (しょうとつ) - va chạm, xung đột","唐突 (とうとつ) - đường đột, bất ngờ","突風 (とっぷう) - gió giật, cơn gió bất ngờ","突き返す (つきかえす) - trả lại, bác bỏ"
+21,堂,ドウ,"ĐƯỜNG, đường","食堂 (しょくどう) - nhà ăn, phòng ăn",礼拝堂 (れいはいどう) - nhà nguyện,"堂に入る (どうにいる) - thành thạo, điêu lu...",金堂 (こんどう) - kim đường (điện chính của...,地蔵堂 (じぞうどう) - điện thờ Địa Tạng
+21,昼,チュウ,"TRÚ, trú",昼食 (ちゅうしょく) - bữa ăn trưa (trang trọ...,昼ご飯 (ひるごはん) - cơm trưa,昼行性 (ちゅうこうせい) - tính kiếm ăn ban ng...,"昼過ぎ (ひるすぎ) - quá trưa, đầu giờ chiều",昼寝 (ひるね) - giấc ngủ trưa
+21,歩,ホ,"BỘ, bộ",第一歩 (だいいっぽ) - bước đầu tiên,一歩 (いっぽ) - một bước,歩き (あるき) - việc đi bộ,譲歩 (じょうほ) - nhượng bộ,横断歩道 (おうだんほどう) - vạch sang đường...
+21,肉,ニク,"NHỤC, nhục",筋肉 (きんにく) - cơ bắp,豚肉 (ぶたにく) - thịt heo,焼肉 (やきにく) - thịt nướng,精肉 (せいにく) - thịt tươi lọc sạch,肉欲 (にくよく) - dục vọng xác thịt
+21,茶,チャ,"TRÀ, trà","お茶 (おちゃ) - trà, nước trà",番茶 (ばんちゃ) - trà Bancha (trà thô thông...,"喫茶店 (きっさてん) - quán cà phê, quán giải...",茶室 (ちゃしつ) - phòng uống trà,粗茶 (そちゃ) - trà xoàng (cách nói nhún nh...
+21,貸,タイ,"THẢI, Sai lầm: 貸...",貸し付け (かしつけ) - khoản cho vay,"貸し (かし) - việc cho vay, món nợ","貸与 (たいよ) - cho mượn, cấp cho (đồng phụ...",貸し手 (かして) - người cho vay,貸し借り (かしかり) - việc vay mượn
+21,借,シャク,"TÁ, tá","借り手 (かりて) - người mượn, người thuê",借用 (しゃくよう) - sự vay mượn,貸借 (たいしゃく) - việc cho vay và đi vay,"借り主 (かりぬし) - người vay, người mượn",借用書 (しゃくようしょ) - giấy vay nợ
+21,習,シュウ,"TẬP, tập","実習 (じっしゅう) - thực tập, thực hành","演習 (えんしゅう) - diễn tập, bài tập thực h...",独習 (どくしゅう) - tự học (không có thầy),"習得 (しゅうとく) - tiếp thu, lĩnh hội (kỹ n...","習慣 (しゅうかん) - thói quen, tập quán"
+21,紙,シ,"CHỈ, chỉ",製紙 (せいし) - sản xuất giấy,"厚紙 (あつがみ) - giấy dày, bìa cứng",紙幣 (しへい) - tiền giấy,色紙 (いろがみ) - giấy màu,"ちり紙 (ちりがみ) - giấy ăn, giấy vệ sinh"
+22,黒,コク,"HẮC, hắc",黒髪 (くろかみ) - tóc đen,黒豆 (くろまめ) - đậu đen,"黒字 (くろじ) - lãi, thặng dư",黒板 (こくばん) - bảng đen,黒煙 (こくえん) - khói đen
+22,赤,セキ,"XÍCH, xích",赤ん坊 (あかんぼう) - em bé sơ sinh,赤銅 (しゃくどう) - hợp kim đồng vàng,赤外線 (せきがいせん) - tia hồng ngoại,"赤字 (あかじ) - thâm hụt, lỗ",赤誠 (せきせい) - lòng thành thực
+22,青,セイ,"THANH, thanh",紺青 (こんじょう) - màu xanh đậm,青少年 (せいしょうねん) - thanh thiếu niên,"青果 (せいか) - hoa quả, nông sản",青信号 (あおしんごう) - đèn xanh,緑青 (ろくしょう) - gỉ đồng
+22,犬,ケン,"KHUYỂN, Chó: 猟犬 c...",番犬 (ばんけん) - chó giữ nhà,犬小屋 (いぬごや) - chuồng chó,"闘犬 (とうけん) - chó chọi, trò chọi chó",盲導犬 (もうどうけん) - chó dẫn đường (cho n...,秋田犬 (あきたいぬ) - giống chó Akita
+22,兄,ケイ,"HUYNH, Anh: 兄弟 H...",父兄 (ふけい) - phụ huynh,愚兄 (ぐけい) - anh tôi (khiêm nhường),従兄 (じゅうけい) - anh họ,お兄さん (おにいさん) - anh trai (của người...,長兄 (ちょうけい) - anh cả
+22,姉,シ,"TỈ, tỉ","義姉 (ぎし) - chị dâu, chị kết nghĩa",三姉妹 (さんしまい) - ba chị em,実姉 (じっし) - chị ruột,"姉ご (あねご) - đại tỷ, chị lớn",従姉 (いとこ) - chị họ
+22,弟,テイ,"ĐỆ, Kính mến anh",弟分 (おとうとぶん) - em kết nghĩa,賢弟 (けんてい) - hiền đệ (gọi em người khá...,師弟 (してい) - thầy trò,直弟子 (じきでし) - đệ tử trực tiếp,兄弟愛 (きょうだいあい) - tình anh em
+22,妹,マイ,"MUỘI, muội Em gá...",亡妹 (ぼうまい) - em gái đã khuất,"義妹 (ぎまい) - em dâu, em vợ, em chồng (nữ)",令妹 (れいまい) - em gái (kính ngữ),従姉妹 (いとこ) - chị em họ,"義理の妹 (ぎりのいもうと) - em gái kết nghĩa,..."
+22,風,フウ,"PHONG, phong",風邪 (かぜ) - cảm lạnh,"風俗 (ふうぞく) - phong tục, tập quán",秋風 (あきかぜ) - gió thu,風向き (かぜむき) - hướng gió,風景 (ふうけい) - phong cảnh
+22,館,カン,"QUÁN, quán",館内 (かんない) - bên trong tòa nhà,体育館 (たいいくかん) - nhà thi đấu thể thao,水族館 (すいぞくかん) - thủy cung,"別館 (べっかん) - tòa nhà phụ, nhà cánh",図書館 (としょかん) - thư viện
+22,図,ズ,"ĐỒ, đồ","企図 (きと) - kế hoạch, dự định",地図 (ちず) - bản đồ,図書館 (としょかん) - thư viện,図書 (としょ) - sách vở,"指図 (さしず) - mệnh lệnh, chỉ thị"
+22,服,フク,"PHỤC, Trang: 一張羅...",作業服 (さぎょうふく) - quần áo bảo hộ lao đ...,"洋服 (ようふく) - âu phục, quần áo Tây","私服 (しふく) - quần áo thường, thường phục","不服 (ふふく) - không phục, phản đối",呉服 (ごふく) - vải may kimono
+22,走,ソウ,"TẨU, tẩu",競走 (きょうそう) - cuộc đua,逃げ走る (にげはしる) - chạy trốn,"迷走 (めいそう) - đi lạc, lúng túng","走り書き (はしりがき) - viết ngoáy, viết nh...",独走 (どくそう) - chạy một mình (dẫn đầu)
+22,鳥,チョウ,"ĐIỂU, Chim",益鳥 (えきちょう) - chim có lợi (cho nông ng...,一石二鳥 (いっせきにちょう) - một mũi tên trú...,"水鳥 (みずとり) - chim nước, gia cầm thủy s...",小鳥 (ことり) - chim nhỏ,鳥居 (とりい) - cổng Torii (ở đền Shinto)
+22,色,ショク,"SẮC, Màu: 玉虫色 Pha...",配色 (はいしょく) - phối màu,黄色 (きいろ) - màu vàng,"顔色 (かおいろ) - sắc mặt, thần thái","色々な (いろいろな) - nhiều loại, đa dạng","色欲 (しきよく) - sắc dục, ham muốn tình dục"
+22,屋,オク,"ỐC, ốc",部屋 (へや) - phòng,薬屋 (くすりや) - tiệm thuốc,屋台 (やたい) - quầy hàng vỉa hè,廃屋 (はいおく) - nhà hoang,パン屋 (パンや) - tiệm bánh mì
+22,旅,リョ,"LỮ, lữ",海外旅行 (かいがいりょこう) - du lịch nước ng...,旅券 (りょけん) - hộ chiếu,新婚旅行 (しんこんりょこう) - tuần trăng mật,旅行 (りょこう) - du lịch,"旅費 (りょひ) - chi phí đi lại, lộ phí"
+22,悪,アク,"ÁC, ác","悪い (わるい) - xấu, tồi","悪魔 (あくま) - ác ma, quỷ","悪用する (あくようする) - lạm dụng, dùng vào...",悪役 (あくやく) - vai phản diện,"悪質な (あくしつな) - tính chất xấu, hiểm ác..."

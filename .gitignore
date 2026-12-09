@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+__pycache__/
+*.py[cod]
+database/kotoba.sqlite
+.env
+.env.*
+!.env.example
+.vercel
